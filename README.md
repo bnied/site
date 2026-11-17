@@ -105,7 +105,13 @@ CI runs the same suite on every push and pull request; see `.forgejo/workflows/t
 
 ## Deploying
 
-The site is static — serving the repo root is the whole deployment. One thing does need saying on the server, though: without a `Cache-Control` header, browsers cache JavaScript heuristically and keep running the previous build after a deploy. `deploy/nginx-vhost.conf` is the server block itself, and `deploy/nginx-site.conf` carries the caching, compression and header policy — install it and `deploy/nginx-headers.conf` as nginx snippets and include the first from the server block. Both files explain themselves; the short version is that `root` must be declared at server level, and the headers snippet is included per-location because nginx `add_header` does not merge across scopes.
+The site is static — serving the repo root is the whole deployment. The server runs Caddy, configured by
+`deploy/Caddyfile`: caching, compression, security headers, the themed 404, and hiding `.git` (the live site is a
+checkout). A timer on the server pulls `main` from source.tube every 5 minutes, so merging is deploying. A changed
+`deploy/Caddyfile` is checked with `caddy validate` first; if it fails, nothing is deployed and the old config keeps
+running. The server itself is built by `bnied-dev.ks` and `bnied-dev-setup.sh` in the homelab docs.
+
+The reasoning behind the caching and CSP policy is in `deploy/nginx-*.conf`, from the nginx era.
 
 Regenerate the derived files whenever section content changes — both are
 committed, and their tests fail if they drift from `data/`:
