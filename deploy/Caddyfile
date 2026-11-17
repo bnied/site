@@ -1,0 +1,61 @@
+# bnied.dev on Caddy. This replaces nginx-vhost.conf, nginx-site.conf and nginx-headers.conf. The policy is the same,
+# and those files explain the reasons behind it; this file says what changed in moving it to Caddy.
+#
+# The server imports this file. Its deploy timer checks the new copy with `caddy validate` before using it, so a
+# broken edit never reaches the live config; the deploy fails instead, and the old config keeps running.
+#
+# Caddy gets and renews the certificates itself (no certbot). www now gets its own cert, so it redirects over HTTPS
+# as well as HTTP.
+
+(bnied_security) {
+	header {
+		# A month, not a year: an HSTS max-age can't be revoked within its own lifetime.
+		Strict-Transport-Security "max-age=2592000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		# Why 'unsafe-eval', 'wasm-unsafe-eval' and blob: are here: see nginx-headers.conf (it's DOOM).
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'"
+	}
+}
+
+www.bnied.dev {
+	redir https://bnied.dev{uri} permanent
+}
+
+bnied.dev {
+	root * /srv/www
+
+	# The deploy is a git checkout. Hide .git and every other dotfile, as if they didn't exist (nginx served them).
+	# ACME challenges are answered by Caddy before any of this runs.
+	@hidden path */.*
+	error @hidden 404
+
+	# Caddy's `header` has no inheritance trap, unlike nginx's add_header, so this applies to every response once.
+	import bnied_security
+
+	# Markup and code have no content hash in their names: always revalidate (a 304 when nothing changed).
+	@revalidate path / *.html *.js *.mjs *.css *.json *.txt *.xml *.md
+	header @revalidate Cache-Control "no-cache"
+
+	# Fonts, images and the DOOM bundle change only when replaced on purpose.
+	@frozen path *.woff *.woff2 *.ttf *.otf *.eot *.png *.jpg *.jpeg *.gif *.svg *.ico *.webp *.wasm *.jsdos *.zip
+	header @frozen Cache-Control "public, max-age=2592000"
+
+	# The markdown llms.txt points at. Without this it would go out as a download.
+	@markdown path *.md
+	header @markdown Content-Type "text/markdown; charset=utf-8"
+
+	# zstd or gzip for text types only. Caddy's default list leaves out woff2 and zip, which are already compressed.
+	encode zstd gzip
+
+	file_server
+
+	# The themed 404 for missing files and hidden paths; anything else gets a plain status.
+	handle_errors 404 {
+		import bnied_security
+		header Cache-Control "no-cache"
+		rewrite * /404.html
+		file_server
+	}
+}
