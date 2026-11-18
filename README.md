@@ -111,7 +111,7 @@ checkout). A timer on the server pulls `main` from source.tube every 5 minutes, 
 `deploy/Caddyfile` is checked with `caddy validate` first; if it fails, nothing is deployed and the old config keeps
 running. The server itself is built by `bnied-dev.ks` and `bnied-dev-setup.sh` in the homelab docs.
 
-The reasoning behind the caching and CSP policy is in `deploy/nginx-*.conf`, from the nginx era.
+`deploy/Caddyfile`'s comments carry the reasoning behind the caching and CSP policy.
 
 Regenerate the derived files whenever section content changes — both are
 committed, and their tests fail if they drift from `data/`:

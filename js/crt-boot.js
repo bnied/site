@@ -5,7 +5,7 @@
 //
 // This was an inline <script> until the Content-Security-Policy went in: an
 // inline script needs either 'unsafe-inline' or a hash that has to be kept in
-// sync with the markup from inside the nginx config. A one-line file costs a
+// sync with the markup from inside the server config. A one-line file costs a
 // revalidation request and needs neither.
 try {
   document.documentElement.dataset.crt = localStorage.getItem("crt") || "on";
