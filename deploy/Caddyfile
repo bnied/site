@@ -1,20 +1,44 @@
-# bnied.dev on Caddy. This replaces nginx-vhost.conf, nginx-site.conf and nginx-headers.conf. The policy is the same,
-# and those files explain the reasons behind it; this file says what changed in moving it to Caddy.
+# bnied.dev on Caddy: the whole serving policy for the site, and why each part of it is the way it is.
 #
-# The server imports this file. Its deploy timer checks the new copy with `caddy validate` before using it, so a
+# The server imports this file. Its deploy timer checks a changed copy with `caddy validate` before using it, so a
 # broken edit never reaches the live config; the deploy fails instead, and the old config keeps running.
 #
-# Caddy gets and renews the certificates itself (no certbot). www now gets its own cert, so it redirects over HTTPS
-# as well as HTTP.
+# Caddy gets and renews the certificates itself (www included) and serves HTTP/1.1, HTTP/2 and HTTP/3 by default.
+# HTTP/2 matters here: first paint loads ~45 subresources, 33 of them JS modules, which over HTTP/1.1 serialize six
+# at a time into about eight waves of round trips.
 
 (bnied_security) {
 	header {
-		# A month, not a year: an HSTS max-age can't be revoked within its own lifetime.
+		# HTTPS only, once a browser has seen this. A month, not a year: an HSTS max-age can't be revoked within its
+		# own lifetime, so raise it only after confirming nothing on the domain needs plain HTTP.
 		Strict-Transport-Security "max-age=2592000"
+		# Don't let a browser second-guess a declared Content-Type.
 		X-Content-Type-Options "nosniff"
+		# Send the origin, not the full path, to anything a visitor clicks through to.
 		Referrer-Policy "strict-origin-when-cross-origin"
+		# Nothing here needs a camera, a microphone or a location.
 		Permissions-Policy "camera=(), microphone=(), geolocation=()"
-		# Why 'unsafe-eval', 'wasm-unsafe-eval' and blob: are here: see nginx-headers.conf (it's DOOM).
+
+		# Content-Security-Policy. Everything is self-hosted (no CDN, no analytics, no external fonts), so 'self'
+		# covers the ordinary case. The two things that used to need 'unsafe-inline' were refactored away: the CRT
+		# bootstrap is js/crt-boot.js, and lolcat paints its hues through the CSSOM (paintRainbow in js/commands.js)
+		# instead of style attributes. 'unsafe-inline' is the more valuable of the two restrictions; keep it out.
+		#
+		# The awkward parts are all DOOM:
+		# - js-dos compiles WebAssembly ('wasm-unsafe-eval') and runs its emulator in a Worker built from a blob: URL.
+		# - blob: has to be in script-src, not just worker-src: Safari ignores worker-src and checks script-src for
+		#   worker scripts, so worker-src blob: alone passes in Chrome and refuses the emulator in Safari.
+		# - 'unsafe-eval' is because emulators.js calls eval() from bundleConfig when it unpacks the .jsdos bundle.
+		#   Report-only mode hides this: nothing is blocked, so the call succeeds and never reports. It only surfaced
+		#   once blob: was allowed and execution got that far.
+		#
+		# That's the real cost of the easter egg: 'unsafe-eval' removes much of what CSP buys against injected script,
+		# for the whole site, so one visitor in a thousand can play DOOM. The escaping in js/render.js is what actually
+		# prevents injection; CSP is defence in depth. To get the strict policy back, move DOOM into its own document
+		# in an iframe and give that path a looser policy, so the main page keeps this one. That's a refactor of
+		# js/easter-eggs/doom.js, not a config change.
+		#
+		# data: covers the favicons and inline SVG data URIs; blob: in img-src is for what the emulator draws.
 		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'"
 	}
 }
@@ -31,27 +55,34 @@ bnied.dev {
 	@hidden path */.*
 	error @hidden 404
 
-	# Caddy's `header` has no inheritance trap, unlike nginx's add_header, so this applies to every response once.
+	# Applies to every response, errors and 304s included. (nginx's add_header needed `always` for that, and was
+	# dropped by any location that set a header of its own; Caddy's header has neither trap.)
 	import bnied_security
 
-	# Markup and code have no content hash in their names: always revalidate (a 304 when nothing changed).
+	# Without Cache-Control, browsers cache heuristically: they invent a freshness lifetime and serve the file without
+	# asking, so after a deploy a visitor can keep running the previous build's JavaScript with no sign it's stale.
+	# Markup and code have no content hash in their names, so a cached copy can never be assumed current. "no-cache"
+	# doesn't mean "don't store"; it means revalidate first, which with the ETag Caddy sends is a 304 and no body.
 	@revalidate path / *.html *.js *.mjs *.css *.json *.txt *.xml *.md
 	header @revalidate Cache-Control "no-cache"
 
-	# Fonts, images and the DOOM bundle change only when replaced on purpose.
+	# Fonts, images and the vendored DOOM bundle change only when deliberately replaced: a month of staleness is worth
+	# never re-fetching 5 MB of DOS emulator. Shorten this if a font or icon is ever swapped in place under the same name.
 	@frozen path *.woff *.woff2 *.ttf *.otf *.eot *.png *.jpg *.jpeg *.gif *.svg *.ico *.webp *.wasm *.jsdos *.zip
 	header @frozen Cache-Control "public, max-age=2592000"
 
-	# The markdown llms.txt points at. Without this it would go out as a download.
+	# The markdown llms.txt points at, served as text rather than offered as a download.
 	@markdown path *.md
 	header @markdown Content-Type "text/markdown; charset=utf-8"
 
-	# zstd or gzip for text types only. Caddy's default list leaves out woff2 and zip, which are already compressed.
+	# A cold load is ~306K of HTML, CSS, JS and JSON uncompressed, ~80K gzipped (style.css: 42K to 9.6K). Caddy's
+	# default type list covers text and leaves out woff2 (already Brotli inside) and zip, where it would only cost CPU.
 	encode zstd gzip
 
 	file_server
 
-	# The themed 404 for missing files and hidden paths; anything else gets a plain status.
+	# The themed 404, instead of a stock error page in white Times New Roman: a jarring way to leave a CRT terminal.
+	# 404.html is static and module-free, so it paints in one pass. Hidden paths land here too.
 	handle_errors 404 {
 		import bnied_security
 		header Cache-Control "no-cache"

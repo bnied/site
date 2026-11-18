@@ -1669,7 +1669,7 @@ html[data-crt="max"] #screen { animation: flicker 8s infinite, syncRoll 24s ease
 #noscript a { color: var(--link, #ffb000); }
 
 /* ═══ 404 ═════════════════════════════════════════════════════
-   Served by nginx for any unknown path (error_page 404). Static and
+   Served by Caddy for any unknown path (handle_errors 404). Static and
    module-free — it should paint once and get out of the way — so it reuses the
    variables above rather than shipping a second stylesheet. */
 #notfound {
