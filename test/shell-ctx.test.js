@@ -33,6 +33,14 @@ test("neither shell keeps a private context builder — or rebuilds one inline",
     const src = read(file);
     assert.doesNotMatch(src, /function\s+(pipelineCtx|shellCtx)\s*\(/,
       `${file} should not define its own context builder`);
+    // The fingerprints only cover fields the context already has; an override
+    // with a new field ({ ...shellCtx(), theme: x }) or a wrapper under another
+    // name (const pipelineCtx = () => ...) would slip past them. Both shells
+    // pass shellCtx() straight through, so neither form has a legitimate use.
+    assert.doesNotMatch(src, /\.\.\.\s*shellCtx\s*\(/,
+      `${file} spreads shellCtx() into a local copy — pass shellCtx() as is`);
+    assert.doesNotMatch(src, /\b(const|let|var)\s+\w*[cC]tx\s*=/,
+      `${file} keeps its own context variable or builder — pass shellCtx() as is`);
     for (const key of FINGERPRINTS) {
       assert.doesNotMatch(src, new RegExp(`\\b${key}\\s*:`),
         `${file} re-supplies ${key} inline — take it from shellCtx() instead`);
