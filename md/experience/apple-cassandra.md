@@ -3,6 +3,7 @@
 **Site Reliability Engineer — 2021 - Present**
 
 - Owned the group's Slackbot, growing it from a skunkworks project into the team's primary ChatOps platform: nodetool/JMX runs with four-eyes approval and change-freeze gating, PagerDuty paging, token-ring and disk-usage visualizations, and a full web UI rewrite — ~300 projects and fixes to date
+- Carried that platform through JDK 11 -> 21 -> 25 and Gradle 8 -> 9 upgrades, AWS SDK v1 -> v2, and SonarQube and coverage gates on PR builds
 - Designed & built self-healing Go controllers: a dead-pod detector (crash loops, stuck Pending/Init, terminated containers) and a bad-node detector that taints and evacuates database pods — merged into one artifact with throttled, serialized, skew-paced replacements, RBAC checks, and full test suites
 - Built kubectl plugin features (bad-node subcommand, PKCS12 cert support, environment auto-detection) and shared Go libraries used by both the CLI and the controllers
 - Frontline production support across customer clusters: read/write timeout, CAS/Paxos, unavailable, and tombstone incidents, through to post-incident reviews; authored a runbook for every major alert class the fleets page on

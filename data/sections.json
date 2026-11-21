@@ -46,7 +46,7 @@
     { "text": "kubectl plugins and shared Go libraries; Downward API config", "cls": "line-bullet" },
     { "text": "" },
     { "text": "  Languages", "cls": "line-highlight" },
-    { "text": "Go (controllers, CLIs, shared libraries), Java (JDK 21 -> 25),", "cls": "line-bullet" },
+    { "text": "Go (controllers, CLIs, shared libraries), Java (JDK 8 -> 25),", "cls": "line-bullet" },
     { "text": "    Python, TypeScript + Svelte 5 frontends, Rust on the side" },
     { "text": "" },
     { "text": "  Observability & Reliability", "cls": "line-highlight" },

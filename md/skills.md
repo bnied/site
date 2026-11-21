@@ -15,7 +15,7 @@
 
 ## Languages
 
-- Go (controllers, CLIs, shared libraries), Java (JDK 21 -> 25), Python, TypeScript + Svelte 5 frontends, Rust on the side
+- Go (controllers, CLIs, shared libraries), Java (JDK 8 -> 25), Python, TypeScript + Svelte 5 frontends, Rust on the side
 
 ## Observability & Reliability
 
