@@ -4,7 +4,8 @@
 
 - Technical lead for ACI SRE Observability: helped set technical direction for the SRE teams around improved operation and servicing of existing platforms, while developing migration plans to move customers onto new platforms
 - Mentored junior team members on coding and code-release practices, enabling them to write the automation that completed key projects while raising the overall skill level of the team
-- Built, maintained, and serviced a series of self-hosted Kubernetes clusters for use across various projects
+- Built, maintained, and serviced a series of self-hosted Kubernetes clusters with Kubespray: multi-version upgrades, rebuilds, and traffic cutovers across production, QA, and test
+- Ran Rook-Ceph storage for the platform's clusters: failure-mode analysis, multi-datacenter configuration, and OSD add/remove procedures
 - Planned & executed migration of the service frontend from Docker Swarm to self-hosted Kubernetes alongside other senior team members: 20+ applications in several languages, along with several data backends
 - Created, maintained, and deployed the Helm charts used to migrate applications into Kubernetes
 - Wrote runbooks and docs on all aspects of Kubernetes ownership: cluster creation, cluster migration, and repairing parts of a cluster without downtime or performance impact

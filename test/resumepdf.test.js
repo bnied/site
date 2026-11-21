@@ -33,8 +33,8 @@ test("resumeModel distills site data with re-flowed bullets", () => {
   const cassandra = model.find(i => i.t === "sub" && /Cassandra/.test(i.left));
   assert.equal(cassandra.right, "2021 - Present");
   // hard-wrapped terminal bullets are re-flowed into single strings
-  const daemon = model.find(i => i.t === "bullet" && i.s.startsWith("Wrote daemon to monitor Cassandra"));
-  assert.ok(daemon.s.endsWith("past pre-configured durations"));
+  const chatops = model.find(i => i.t === "bullet" && i.s.startsWith("Owned the group's Slackbot"));
+  assert.ok(chatops.s.endsWith("~300 projects and fixes to date"));
   // no HTML, no leftover entities anywhere
   for (const item of model) {
     const s = (item.s || "") + (item.left || "") + (item.label || "");

@@ -3,7 +3,8 @@
 **Site Reliability Engineer — 2020 - 2021**
 
 - Planned & executed migration of all 2000+ customer PostgreSQL instances to a newer major version ahead of end-of-life, coordinating with many other teams to ensure the rollout landed safely and completely
-- Planned & executed the effort to offer a newer PostgreSQL version than the current edition, as part of a larger upgrade project targeting all customer instances within 6 months
+- Led the rollout of a newer PostgreSQL major version: forked and branched builds, CI pipelines, patch reconciliation, version-aware configuration, and production enablement
+- Retired legacy PostgreSQL versions, moved images to versioned install paths, added instance size tiers, and wrote customer-facing docs, FAQs, and setup guides
 - Added failure-rate and latency alerting across the Postgres control plane: API, monitoring, and dashboard services
 - Migrated the team's production automation stack onto Kubernetes and enhanced automated bad-node handling
 - Devised, wrote, and presented a stability-validation procedure letting services prove their stability to the organization and bypass internal freeze directives during critical periods

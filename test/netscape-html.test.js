@@ -31,7 +31,7 @@ test("home page has its period furniture", () => {
 
 test("skills render as a bordered category table", () => {
   assert.ok(pages.skills.html.includes('<table class="ns-table">'));
-  assert.ok(pages.skills.html.includes("<b>Kubernetes & Containers</b>"));
+  assert.ok(pages.skills.html.includes("<b>Distributed Databases</b>"));
   assert.ok(pages.skills.html.includes("Puppet, Chef, Saltstack"));
 });
 
@@ -41,7 +41,7 @@ test("experience splits roles with italic dates and re-flowed bullets", () => {
   assert.ok(html.includes("<i>Site Reliability Engineer, 2021 - Present</i>"));
   assert.ok(html.includes("<h3>DATAPIPE, INC</h3>"));
   // continuation lines merged into single <li>
-  assert.ok(html.includes("<li>Wrote daemon to monitor Cassandra pods in Kubernetes namespaces, track operational states, and auto-replace pods in inoperative states past pre-configured durations</li>"));
+  assert.ok(html.includes("<li>Owned the group's Slackbot, growing it from a skunkworks project into the team's primary ChatOps platform: nodetool/JMX runs with four-eyes approval and change-freeze gating, PagerDuty paging, token-ring and disk-usage visualizations, and a full web UI rewrite — ~300 projects and fixes to date</li>"));
   // terminal usage hints never make it in
   assert.ok(!html.includes("For details, run"));
 });

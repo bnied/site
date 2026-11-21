@@ -36,35 +36,34 @@
 <p class="role">Site Reliability Engineer</p>
 <p class="note">This site is an interactive terminal and needs JavaScript. What follows is the same resume as plain text.</p>
 <h2>ABOUT</h2>
-<p>Site Reliability Engineer with over a decade of professional experience building and operating infrastructure at scale.</p>
+<p>Site Reliability Engineer with nearly two decades of professional experience building and operating infrastructure at scale, specializing in distributed databases and Kubernetes automation.</p>
 <p><strong>Experienced. Independent. Results-oriented.</strong></p>
-<p><strong>Certified Kubernetes Administrator (CKA), 2020</strong></p>
+<p><strong>Certified Kubernetes Administrator (CKA), 2020 — lapsed 2023</strong></p>
 <h2>CONTACT</h2>
 <p><strong>email bnied@spaceduck.org</strong></p>
 <p class="link">sourcetube <a href="https://source.tube/spaceduck">source.tube/spaceduck</a></p>
 <p class="link">github <a href="https://github.com/bnied">github.com/bnied</a></p>
 <p class="link">linkedin <a href="https://www.linkedin.com/in/bnied">linkedin.com/in/bnied</a></p>
 <h2>SKILLS</h2>
-<h3>Kubernetes &amp; Containers</h3>
+<h3>Distributed Databases</h3>
 <ul>
-<li>Cluster provisioning from scratch, bare metal -&gt; Kubernetes migrations</li>
-<li>Helm charts, Docker Swarm -&gt; Kubernetes, zero-downtime upgrades</li>
-<li>Maintaining and repairing clusters for full lifetime</li>
-<li>Event-driven Kubernetes automation</li>
+<li>Cassandra at fleet scale: major version upgrades through Paxos v2, replication-factor schema changes, repair and compaction workflows, incident diagnosis, and a runbook per alert class Managed PostgreSQL: major-version rollouts, fleet patch strategy, instance size tiers, self-service mTLS backup and restore</li>
 </ul>
-<h3>Configuration Management</h3>
+<h3>Kubernetes &amp; Automation</h3>
 <ul>
-<li>Puppet, Chef, Saltstack</li>
-</ul>
-<h3>Operating Systems</h3>
-<ul>
-<li>RHEL, Oracle Linux, CentOS, Fedora, Ubuntu</li>
-<li>macOS, FreeBSD, OpenBSD</li>
+<li>Self-healing Go controllers: database-pod replacement and node remediation with throttling, serialized replacement, and informer-based resync Kubernetes operators, Helm, Kubespray; bare-metal and Swarm -&gt; Kubernetes migrations with zero-downtime upgrades kubectl plugins and shared Go libraries; Downward API config</li>
 </ul>
 <h3>Languages</h3>
 <ul>
-<li>Python, Rust, Ruby</li>
-<li>C, C++, Objective-C, Kotlin, Swift</li>
+<li>Go (controllers, CLIs, shared libraries), Java (JDK 21 -&gt; 25), Python, TypeScript + Svelte 5 frontends, Rust on the side</li>
+</ul>
+<h3>Observability &amp; Reliability</h3>
+<ul>
+<li>OpenTelemetry, metrics pipelines, SLO reporting, alert-noise reduction, PagerDuty integrations, incident taxonomies</li>
+</ul>
+<h3>Configuration &amp; Operating Systems</h3>
+<ul>
+<li>Puppet, Chef, Saltstack; TOML-driven operational definitions and CI image pipelines (BuildKit, CVE patching) macOS, FreeBSD, OpenBSD; RHEL 9 and Ubuntu container images</li>
 </ul>
 <h3>Hardware &amp; Infrastructure</h3>
 <ul>
@@ -88,21 +87,25 @@
 <h3>APPLE // ASE Cassandra</h3>
 <p><strong>Site Reliability Engineer <span class="dates">2021 - Present</span></strong></p>
 <ul>
-<li>Owned the group's Slackbot, transforming it from a skunkworks project into the team's primary tool for operating Cassandra fleets from Slack: cluster views, nodetool/JMX operations, bad-node detection &amp; remediation, automated pod replacement, and on-call integration — ~300 projects and fixes to date</li>
-<li>Wrote daemon to monitor Cassandra pods in Kubernetes namespaces, track operational states, and auto-replace pods in inoperative states past pre-configured durations</li>
-<li>Wrote daemon to monitor Kubernetes cluster hosts for issues and auto-replace running Cassandra pods when hosts have specific conditions or taints past pre-configured durations</li>
-<li>Drove remediation of a comprehensive automated security review of the automation platform, hardening authorization, input validation, and container/deployment posture across the stack</li>
-<li>Headed project to migrate entire fleet to new monitoring solution with better dashboarding, flexible querying, and alerting</li>
-<li>Added code to bespoke Cassandra cqlsh tool to support new container runtimes and improve overall reliability</li>
-<li>Ran proof-of-concept and QA cycles for the team's Kubernetes-hosted Cassandra offering</li>
-<li>Frontline production support across customer clusters: latency investigations, credential lifecycle, and data recovery</li>
-<li>Diagnosed platform-level Kubernetes issues affecting stateful workloads on shared clusters: CNI/IPAM bugs, storage-provisioner gaps, and stateful-controller reliability</li>
+<li>Owned the group's Slackbot, growing it from a skunkworks project into the team's primary ChatOps platform: nodetool/JMX runs with four-eyes approval and change-freeze gating, PagerDuty paging, token-ring and disk-usage visualizations, and a full web UI rewrite — ~300 projects and fixes to date</li>
+<li>Designed &amp; built self-healing Go controllers: a dead-pod detector (crash loops, stuck Pending/Init, terminated containers) and a bad-node detector that taints and evacuates database pods — merged into one artifact with throttled, serialized, skew-paced replacements, RBAC checks, and full test suites</li>
+<li>Built kubectl plugin features (bad-node subcommand, PKCS12 cert support, environment auto-detection) and shared Go libraries used by both the CLI and the controllers</li>
+<li>Frontline production support across customer clusters: read/write timeout, CAS/Paxos, unavailable, and tombstone incidents, through to post-incident reviews; authored a runbook for every major alert class the fleets page on</li>
+<li>Planned &amp; executed replication-factor schema changes and recurring schema repairs across dozens of production clusters over multiple quarters; added upgrade-workflow steps migrating fleets to Paxos v2 and Paxos repair</li>
+<li>Tuned fleet-wide defaults: repair session memory, concurrent Merkle tree requests, tombstone thresholds, safe disk_failure_policy, and force-compaction workflows with configurable token ranges and L0 size gates before proceeding</li>
+<li>Headed the fleet migration to the team's new monitoring platform — better dashboarding, flexible querying, alerting — including a dual-publishing PoC for the metrics migration; automated and reported monthly SLO metrics for the production fleets</li>
+<li>Designed self-service single-key restore over a dedicated mTLS port: read-only snapshot discovery and a restore budget so customer requests can't starve operator restores</li>
+<li>Drove remediation of a comprehensive automated security review of the automation platform, and led ChatOps hardening: OIDC migration, CSRF and approval-bypass fixes, credential redaction, and LDAP lookups resilient to directory outages</li>
+<li>Ran proof-of-concept and QA cycles for the team's Kubernetes-hosted Cassandra offering; evaluated operator frameworks and helped design a Kubernetes-native database operator and control plane</li>
+<li>Extended the bespoke Cassandra cqlsh tool: new container runtimes with fallback, IPv4/IPv6 flags, automatic bridge and bastion discovery, cloud environment aliases, clearer errors</li>
+<li>Contributed internal SRE skills and tooling for AI-assisted operations</li>
 </ul>
 <h3>APPLE // ACI Postgres</h3>
 <p><strong>Site Reliability Engineer <span class="dates">2020 - 2021</span></strong></p>
 <ul>
 <li>Planned &amp; executed migration of all 2000+ customer PostgreSQL instances to a newer major version ahead of end-of-life, coordinating with many other teams to ensure the rollout landed safely and completely</li>
-<li>Planned &amp; executed the effort to offer a newer PostgreSQL version than the current edition, as part of a larger upgrade project targeting all customer instances within 6 months</li>
+<li>Led the rollout of a newer PostgreSQL major version: forked and branched builds, CI pipelines, patch reconciliation, version-aware configuration, and production enablement</li>
+<li>Retired legacy PostgreSQL versions, moved images to versioned install paths, added instance size tiers, and wrote customer-facing docs, FAQs, and setup guides</li>
 <li>Added failure-rate and latency alerting across the Postgres control plane: API, monitoring, and dashboard services</li>
 <li>Migrated the team's production automation stack onto Kubernetes and enhanced automated bad-node handling</li>
 <li>Devised, wrote, and presented a stability-validation procedure letting services prove their stability to the organization and bypass internal freeze directives during critical periods</li>
@@ -116,7 +119,8 @@
 <ul>
 <li>Technical lead for ACI SRE Observability: helped set technical direction for the SRE teams around improved operation and servicing of existing platforms, while developing migration plans to move customers onto new platforms</li>
 <li>Mentored junior team members on coding and code-release practices, enabling them to write the automation that completed key projects while raising the overall skill level of the team</li>
-<li>Built, maintained, and serviced a series of self-hosted Kubernetes clusters for use across various projects</li>
+<li>Built, maintained, and serviced a series of self-hosted Kubernetes clusters with Kubespray: multi-version upgrades, rebuilds, and traffic cutovers across production, QA, and test</li>
+<li>Ran Rook-Ceph storage for the platform's clusters: failure-mode analysis, multi-datacenter configuration, and OSD add/remove procedures</li>
 <li>Planned &amp; executed migration of the service frontend from Docker Swarm to self-hosted Kubernetes alongside other senior team members: 20+ applications in several languages, along with several data backends</li>
 <li>Created, maintained, and deployed the Helm charts used to migrate applications into Kubernetes</li>
 <li>Wrote runbooks and docs on all aspects of Kubernetes ownership: cluster creation, cluster migration, and repairing parts of a cluster without downtime or performance impact</li>
