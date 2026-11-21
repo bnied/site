@@ -16,9 +16,6 @@ export function createXterm({ wm, dw, dh, closeMenus, openApp }) {
   const { makeWindow, destroyWin } = wm;
 
 // ── xterm ──
-// A real shell in a window: commands run through the same pipe engine as
-// the main terminal (js/xterm-shell.js). exit closes the window, startx
-// errors because X is already running, xterm spawns another xterm.
 let xtermCount = 0;
 function spawnXterm() {
   const n = xtermCount++;

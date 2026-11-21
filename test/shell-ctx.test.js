@@ -21,11 +21,23 @@ test("both shells import the shared context builder", () => {
     "x11-xterm.js should import shellCtx from shell-ctx.js");
 });
 
-test("neither shell keeps a private context builder", () => {
-  assert.doesNotMatch(read("js/commands.js"), /function\s+(pipelineCtx|shellCtx)\s*\(/,
-    "commands.js should not define its own context builder");
-  assert.doesNotMatch(read("js/easter-eggs/x11-xterm.js"), /function\s+shellCtx\s*\(/,
-    "x11-xterm.js should not define its own context builder");
+test("neither shell keeps a private context builder — or rebuilds one inline", () => {
+  // A function named after the old local builders is one way to drift; a
+  // hand-rolled object literal or a `{ ...shellCtx(), field: x }` override is
+  // another. Both leave the object-literal form of the context's own field
+  // names in the source, so the fingerprint keys below catch every variant
+  // that actually (re)supplies context values. Dot access like state.helpText
+  // is fine — dispatch reads state directly all the time.
+  const FINGERPRINTS = ["resumeLines", "neofetchAscii", "neofetchInfo", "expKeys", "helpText", "experienceDetail"];
+  for (const file of ["js/commands.js", "js/easter-eggs/x11-xterm.js"]) {
+    const src = read(file);
+    assert.doesNotMatch(src, /function\s+(pipelineCtx|shellCtx)\s*\(/,
+      `${file} should not define its own context builder`);
+    for (const key of FINGERPRINTS) {
+      assert.doesNotMatch(src, new RegExp(`\\b${key}\\s*:`),
+        `${file} re-supplies ${key} inline — take it from shellCtx() instead`);
+    }
+  }
 });
 
 test("the shared context carries what the xterm shell reads", () => {

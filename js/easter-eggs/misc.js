@@ -117,8 +117,9 @@ export function runDockerPs() {
   addLine(`  <span class="line-comment">CONTAINER ID   IMAGE                    STATUS          PORTS                      NAMES</span>`, null, true);
   containers.forEach(c => {
     // Padded before escaping so the columns align on the visible characters;
-    // escaping after keeps markup out of the line either way.
-    addLine(`  ${escapeHTML(c.id)}   ${escapeHTML(pad(c.image, 24, true))} ${escapeHTML(pad(c.status, 15, true))} ${escapeHTML(pad(c.ports, 26, true))} ${escapeHTML(c.name)}`, null, true);
+    // escaping after keeps markup out of the line either way. The ?? "" is for
+    // a field the data forgot: undefined would print as itself, mid-table.
+    addLine(`  ${escapeHTML(c.id ?? "")}   ${escapeHTML(pad(c.image ?? "", 24, true))} ${escapeHTML(pad(c.status ?? "", 15, true))} ${escapeHTML(pad(c.ports ?? "", 26, true))} ${escapeHTML(c.name ?? "")}`, null, true);
   });
   addLine("", null, false);
 }
@@ -129,7 +130,7 @@ export function runKubectlPods() {
   addLine(`  <span class="line-comment">NAME                            READY   STATUS      RESTARTS   AGE</span>`, null, true);
   pods.forEach(p => {
     const statusCls = p.status === "Running" ? "line-ok" : "line-comment";
-    const line = `  ${escapeHTML(pad(p.name, 31, true))} ${escapeHTML(pad(p.ready, 7, true))} <span class="${statusCls}">${escapeHTML(pad(p.status, 11, true))}</span> ${escapeHTML(pad(p.restarts, 10, true))} ${escapeHTML(p.age)}`;
+    const line = `  ${escapeHTML(pad(p.name ?? "", 31, true))} ${escapeHTML(pad(p.ready ?? "", 7, true))} <span class="${statusCls}">${escapeHTML(pad(p.status ?? "", 11, true))}</span> ${escapeHTML(pad(p.restarts ?? "", 10, true))} ${escapeHTML(p.age ?? "")}`;
     addLine(line, null, true);
   });
   addLine("", null, false);
@@ -139,8 +140,8 @@ export function runGitLog() {
   const commits = state.DATA.gitlog || [];
 
   commits.forEach(c => {
-    addLine(`  <span class="line-highlight">${escapeHTML(c.hash)}</span> - ${escapeHTML(c.msg)}`, null, true);
-    addLine(`  <span class="line-comment">  ${escapeHTML(c.author)}, ${escapeHTML(c.date)}</span>`, null, true);
+    addLine(`  <span class="line-highlight">${escapeHTML(c.hash ?? "")}</span> - ${escapeHTML(c.msg ?? "")}`, null, true);
+    addLine(`  <span class="line-comment">  ${escapeHTML(c.author ?? "")}, ${escapeHTML(c.date ?? "")}</span>`, null, true);
     addLine("", null, false);
   });
 }
@@ -161,7 +162,7 @@ export function showCatPicture() {
   const frame = document.createElement("div");
   frame.className = "cat-frame";
   const img = document.createElement("img");
-  img.src = src;
+  img.setAttribute("src", src); // an attribute value, never markup
   img.alt = "a cat";
   img.className = "cat-img";
   img.loading = "lazy";
