@@ -83,8 +83,11 @@ export function runDoom() {
       });
     } catch (err) {
       // The message comes from the vendored emulator, so it is data like any
-      // other: it reaches the terminal through addLine's innerHTML.
-      addLine(`  Error: ${escapeHTML(err.message)}`, "line-highlight", true);
+      // other: it reaches the terminal through addLine's innerHTML. The ??
+      // covers a thrown value with no message — a bare string prints itself,
+      // and a thrown null must still print and still reach cleanup(), which
+      // reading err.message off it would have skipped.
+      addLine(`  Error: ${escapeHTML(String(err?.message ?? err))}`, "line-highlight", true);
       cleanup();
     }
   };

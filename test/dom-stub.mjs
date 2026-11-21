@@ -124,6 +124,7 @@ export function installDom() {
 
   const doc = {
     documentElement: makeElement("html", byId),
+    head: makeElement("head", byId),
     body,
     listeners: {},
     getElementById: id => byId.get(id) || null,
@@ -131,6 +132,11 @@ export function installDom() {
     querySelector: () => makeElement("div", byId),
     querySelectorAll: () => [],
     addEventListener(type, fn) { (this.listeners[type] ||= []).push(fn); },
+    removeEventListener(type, fn) {
+      const l = this.listeners[type] || [];
+      const at = l.indexOf(fn);
+      if (at !== -1) l.splice(at, 1);
+    },
     get activeElement() { return byId.activeElement || null; },
   };
   globalThis.document = doc;

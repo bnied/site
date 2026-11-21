@@ -19,7 +19,13 @@ export function runBtop() {
   btopEl.id = "btop-view";
   output.appendChild(btopEl);
 
-  const processes = (state.DATA.btopProcesses || []).map(p => ({ ...p }));
+  const processes = (state.DATA.btopProcesses || []).map(p => ({
+    // Defaults on the copy, same ?? "" / ?? 0 as the docker and kubectl
+    // tables: a missing mem makes the first render throw — after the input
+    // line has been hidden, before the 'q' handler exists — which wedges the
+    // terminal with no way to quit, and a missing user/cmd prints undefined.
+    pid: 0, user: "", cmd: "", cpu: 0, mem: 0, ...p,
+  }));
 
   const cpuCores = 4;
   const cpuHistory = Array.from({ length: cpuCores }, () => Array(30).fill(0));

@@ -24,25 +24,26 @@ test("both shells import the shared context builder", () => {
 test("neither shell keeps a private context builder — or rebuilds one inline", () => {
   // A function named after the old local builders is one way to drift; a
   // hand-rolled object literal or a `{ ...shellCtx(), field: x }` override is
-  // another. Both leave the object-literal form of the context's own field
-  // names in the source, so the fingerprint keys below catch every variant
-  // that actually (re)supplies context values. Dot access like state.helpText
-  // is fine — dispatch reads state directly all the time.
+  // another. Both shells pass shellCtx() straight to their call, so none of
+  // these forms has a legitimate use in a shell — while ordinary code like
+  // `const ctx = canvas.getContext("2d")` or `a ? helpText : b` must stay
+  // legal.
   const FINGERPRINTS = ["resumeLines", "neofetchAscii", "neofetchInfo", "expKeys", "helpText", "experienceDetail"];
   for (const file of ["js/commands.js", "js/easter-eggs/x11-xterm.js"]) {
     const src = read(file);
     assert.doesNotMatch(src, /function\s+(pipelineCtx|shellCtx)\s*\(/,
       `${file} should not define its own context builder`);
-    // The fingerprints only cover fields the context already has; an override
-    // with a new field ({ ...shellCtx(), theme: x }) or a wrapper under another
-    // name (const pipelineCtx = () => ...) would slip past them. Both shells
-    // pass shellCtx() straight through, so neither form has a legitimate use.
     assert.doesNotMatch(src, /\.\.\.\s*shellCtx\s*\(/,
       `${file} spreads shellCtx() into a local copy — pass shellCtx() as is`);
-    assert.doesNotMatch(src, /\b(const|let|var)\s+\w*[cC]tx\s*=/,
-      `${file} keeps its own context variable or builder — pass shellCtx() as is`);
+    // Only a Ctx-named variable whose value is itself a builder — a function,
+    // an arrow, an object literal. `const ctx = canvas.getContext("2d")` is
+    // not building a context.
+    assert.doesNotMatch(src, /\b(?:const|let|var)\s+\w*[cC]tx\s*=\s*(?:async\s+)?(?:function\b|(?:\([^)]*\)|[A-Za-z_$][\w$]*)\s*=>|\{)/,
+      `${file} builds its own context — pass shellCtx() as is`);
     for (const key of FINGERPRINTS) {
-      assert.doesNotMatch(src, new RegExp(`\\b${key}\\s*:`),
+      // Object-literal key position only (after { or ,): `a ? helpText : b`
+      // reads state, it does not re-supply the field.
+      assert.doesNotMatch(src, new RegExp(`[{,]\\s*${key}\\s*:`),
         `${file} re-supplies ${key} inline — take it from shellCtx() instead`);
     }
   }

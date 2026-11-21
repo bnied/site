@@ -4,6 +4,10 @@ import { cmdInput } from "../dom.js";
 import { addLine, escapeHTML, pad, scrollToBottom } from "../render.js";
 
 export function runTraceroute(host) {
+  // The header takes the escaped host; the hop table does not. Its host column
+  // is padded to a fixed width, so escaping first would count entity characters
+  // toward that width and shift the ip column left. The table keeps the raw
+  // host and escapes after padding, like every other renderer.
   const safeHost = escapeHTML(host);
   addLine(`  traceroute to ${safeHost} (93.184.216.34), 15 hops max, 60 byte packets`, "line-system", true);
   scrollToBottom();
@@ -19,7 +23,7 @@ export function runTraceroute(host) {
     { n: 5,  host: "* * *",                    ip: null },
     { n: 6,  host: "peer-as13335.1200.nyc1",  ip: "198.32.118.161" },
     { n: 7,  host: "cloudflare-edge.cf",       ip: "104.16.132.229" },
-    { n: 8,  host: safeHost,                   ip: "93.184.216.34" },
+    { n: 8,  host,                           ip: "93.184.216.34" },
   ];
 
   let i = 0;
@@ -47,12 +51,12 @@ export function runTraceroute(host) {
 
     const hop = hops[i];
     if (hop.ip === null) {
-      addLine(`  ${pad(hop.n, 2)}  ${hop.host}`, "line-comment", true);
+      addLine(`  ${pad(hop.n, 2)}  ${escapeHTML(hop.host)}`, "line-comment", true);
     } else {
       const t1 = (Math.random() * 20 + i * 5).toFixed(3);
       const t2 = (Math.random() * 20 + i * 5).toFixed(3);
       const t3 = (Math.random() * 20 + i * 5).toFixed(3);
-      addLine(`  ${pad(hop.n, 2)}  ${pad(hop.host, 28, true)} (${hop.ip})  ${t1} ms  ${t2} ms  ${t3} ms`, null, true);
+      addLine(`  ${pad(hop.n, 2)}  ${escapeHTML(pad(hop.host, 28, true))} (${hop.ip})  ${t1} ms  ${t2} ms  ${t3} ms`, null, true);
     }
     scrollToBottom();
     i++;
