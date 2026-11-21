@@ -2,7 +2,7 @@
 // and runs the bundled DOOM shareware WAD. Press Esc twice to exit cleanly.
 
 import { cmdInput } from "../dom.js";
-import { addLine, scrollToBottom } from "../render.js";
+import { addLine, escapeHTML, scrollToBottom } from "../render.js";
 
 export function runDoom() {
   const inputLine = document.getElementById("input-line");
@@ -82,7 +82,12 @@ export function runDoom() {
         renderAspect: "4/3",
       });
     } catch (err) {
-      addLine(`  Error: ${err.message}`, "line-highlight", true);
+      // The message comes from the vendored emulator, so it is data like any
+      // other: it reaches the terminal through addLine's innerHTML. The ??
+      // covers a thrown value with no message — a bare string prints itself,
+      // and a thrown null must still print and still reach cleanup(), which
+      // reading err.message off it would have skipped.
+      addLine(`  Error: ${escapeHTML(String(err?.message ?? err))}`, "line-highlight", true);
       cleanup();
     }
   };

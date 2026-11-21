@@ -10,6 +10,9 @@ import {
   psText, freeText, dfText, yesText, dmesgText,
 } from "./textsources.js";
 
+// Note: there is no quote handling — `echo "a|b"` is two stages, not one.
+// Deliberate: the pipeline surface is a dozen toy commands, none of which take
+// quoted arguments, so a tokenizer would be more machinery than the engine.
 export function hasPipe(raw) {
   return raw.includes("|");
 }
