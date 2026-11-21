@@ -33,6 +33,10 @@ test("skills render as a bordered category table", () => {
   assert.ok(pages.skills.html.includes('<table class="ns-table">'));
   assert.ok(pages.skills.html.includes("<b>Distributed Databases</b>"));
   assert.ok(pages.skills.html.includes("Puppet, Chef, Saltstack"));
+  // a bullet start missing its line-bullet class folds into the previous
+  // bullet; pin a second bullet so that can't regress silently (skills
+  // categories are table cells with <br>-separated lines)
+  assert.ok(pages.skills.html.includes("<br>Managed PostgreSQL: major-version rollouts, fleet patch strategy, instance size tiers, self-service mTLS backup and restore</td>"));
 });
 
 test("experience splits roles with italic dates and re-flowed bullets", () => {
