@@ -8,8 +8,9 @@ import { state } from "./state.js";
 import {
   runBtop, runDoom, runLs, runShutdown, runSL, runCmatrix, runTraceroute, runPing,
   runNeofetch, runGrep, runDockerPs, runKubectlPods, runGitLog, showCatPicture, runCowsay,
-  runDmesg, probeEnvironment, runResume, buildResume,
+  runDmesg, runResume, buildResume,
 } from "./easter-eggs/index.js";
+import { shellCtx } from "./shell-ctx.js";
 import { hasPipe, runPipeline } from "./pipeline.js";
 import { linkifyCommand } from "./cmdlink.js";
 import { didYouMean } from "./suggest.js";
@@ -22,23 +23,6 @@ import {
 
 const LOLCAT_COL_STEP = 12;
 const LOLCAT_ROW_STEP = 20;
-
-function pipelineCtx() {
-  return {
-    font: state.DATA.figletFont,
-    fortunes: state.FORTUNES,
-    sections: state.sections,
-    now: new Date(),
-    pageLoadTime: state.pageLoadTime,
-    theme: document.documentElement.getAttribute("data-theme") || "green",
-    locale: navigator.language || "en-US",
-    neofetchAscii: state.DATA.neofetch || [],
-    neofetchInfo: state.DATA.neofetchInfo || [],
-    processes: state.DATA.btopProcesses || [],
-    env: probeEnvironment(),
-    resumeLines: buildResume(),
-  };
-}
 
 // Wrap each non-space character of a RAW (un-escaped) line in a rainbow span.
 // Each character carries its hue as data, not as a style attribute: the colour
@@ -129,7 +113,7 @@ function dispatch(raw) {
   }
 
   if (hasPipe(raw)) {
-    renderPipelineResult(runPipeline(raw, pipelineCtx()));
+    renderPipelineResult(runPipeline(raw, shellCtx()));
     scrollToBottom();
     return;
   }

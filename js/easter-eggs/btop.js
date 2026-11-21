@@ -2,7 +2,7 @@
 // memory bars, and a fake process table. Triggered by `top`, `htop`, `btop`.
 
 import { output, cmdInput } from "../dom.js";
-import { addLine, pad, scrollToBottom } from "../render.js";
+import { addLine, escapeHTML, pad, scrollToBottom } from "../render.js";
 import { state } from "../state.js";
 
 export function runBtop() {
@@ -181,13 +181,15 @@ export function runBtop() {
 
     const sorted = [...processes].sort((a, b) => b.cpu - a.cpu);
     sorted.forEach(p => {
-      const procText = fixedLine(`  ${pad(p.pid, 5)} ${pad(p.user, 8, true)} ${pad(p.cpu.toFixed(1), 6)} ${pad(p.mem.toFixed(1), 6)}  ${p.cmd}`);
+      // The padding and truncation run on the raw text so the columns align on
+      // visible characters; the escaped result is what reaches the DOM. The
+      // highlight rule here always wrapped the whole cell (start 1, end W+1),
+      // so it survives the escape as a plain span around the line.
+      const procInner = escapeHTML(fixedLine(`  ${pad(p.pid, 5)} ${pad(p.user, 8, true)} ${pad(p.cpu.toFixed(1), 6)} ${pad(p.mem.toFixed(1), 6)}  ${p.cmd}`));
       if (p.cpu > 5) {
-        out.push(colorize(boxLine(procText), [
-          { start: 1, end: W + 1, cls: "line-highlight" },
-        ]));
+        out.push(`│<span class="line-highlight">${procInner}</span>│`);
       } else {
-        out.push(boxLine(procText));
+        out.push(boxLine(procInner));
       }
     });
 

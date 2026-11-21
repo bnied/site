@@ -3,11 +3,9 @@
 // startx errors because X is already running, xterm spawns another xterm, and
 // the X clients open (or raise) their own windows via openApp.
 
-import { state } from "../state.js";
 import { xtermRespond } from "../xterm-shell.js";
+import { shellCtx } from "../shell-ctx.js";
 import { clamp } from "./x11-wm.js";
-import { probeEnvironment } from "./dmesg.js";
-import { buildResume } from "./misc.js";
 
 /**
  * `closeMenus` dismisses the root menu and any Netscape dropdown (clicking an
@@ -21,26 +19,6 @@ export function createXterm({ wm, dw, dh, closeMenus, openApp }) {
 // A real shell in a window: commands run through the same pipe engine as
 // the main terminal (js/xterm-shell.js). exit closes the window, startx
 // errors because X is already running, xterm spawns another xterm.
-function shellCtx() {
-  return {
-    font: state.DATA.figletFont,
-    fortunes: state.FORTUNES,
-    sections: state.sections,
-    now: new Date(),
-    pageLoadTime: state.pageLoadTime,
-    theme: document.documentElement.getAttribute("data-theme") || "green",
-    locale: navigator.language || "en-US",
-    neofetchAscii: state.DATA.neofetch || [],
-    neofetchInfo: state.DATA.neofetchInfo || [],
-    processes: state.DATA.btopProcesses || [],
-    env: probeEnvironment(),
-    resumeLines: buildResume(),
-    helpText: state.helpText,
-    experienceDetail: state.experienceDetail,
-    expKeys: state.EXP_KEYS,
-  };
-}
-
 let xtermCount = 0;
 function spawnXterm() {
   const n = xtermCount++;

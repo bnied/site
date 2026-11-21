@@ -61,7 +61,7 @@ export function runNeofetch() {
       if (item.cls === "line-heading") {
         infoPart = `<span class="line-accent">${escapeHTML(item.label)}</span><span class="line-heading">${escapeHTML(item.value)}</span>`;
       } else if (item.cls === "line-separator") {
-        infoPart = `<span class="line-separator">${item.value}</span>`;
+        infoPart = `<span class="line-separator">${escapeHTML(item.value)}</span>`;
       } else {
         infoPart = `<span class="line-accent">${escapeHTML(item.label)}</span>: ${escapeHTML(item.value)}`;
       }
@@ -116,7 +116,9 @@ export function runDockerPs() {
 
   addLine(`  <span class="line-comment">CONTAINER ID   IMAGE                    STATUS          PORTS                      NAMES</span>`, null, true);
   containers.forEach(c => {
-    addLine(`  ${c.id}   ${pad(c.image, 24, true)} ${pad(c.status, 15, true)} ${pad(c.ports, 26, true)} ${c.name}`, null, true);
+    // Padded before escaping so the columns align on the visible characters;
+    // escaping after keeps markup out of the line either way.
+    addLine(`  ${escapeHTML(c.id)}   ${escapeHTML(pad(c.image, 24, true))} ${escapeHTML(pad(c.status, 15, true))} ${escapeHTML(pad(c.ports, 26, true))} ${escapeHTML(c.name)}`, null, true);
   });
   addLine("", null, false);
 }
@@ -127,7 +129,7 @@ export function runKubectlPods() {
   addLine(`  <span class="line-comment">NAME                            READY   STATUS      RESTARTS   AGE</span>`, null, true);
   pods.forEach(p => {
     const statusCls = p.status === "Running" ? "line-ok" : "line-comment";
-    const line = `  ${pad(p.name, 31, true)} ${pad(p.ready, 7, true)} <span class="${statusCls}">${pad(p.status, 11, true)}</span> ${pad(p.restarts, 10, true)} ${p.age}`;
+    const line = `  ${escapeHTML(pad(p.name, 31, true))} ${escapeHTML(pad(p.ready, 7, true))} <span class="${statusCls}">${escapeHTML(pad(p.status, 11, true))}</span> ${escapeHTML(pad(p.restarts, 10, true))} ${escapeHTML(p.age)}`;
     addLine(line, null, true);
   });
   addLine("", null, false);
@@ -137,8 +139,8 @@ export function runGitLog() {
   const commits = state.DATA.gitlog || [];
 
   commits.forEach(c => {
-    addLine(`  <span class="line-highlight">${c.hash}</span> - ${escapeHTML(c.msg)}`, null, true);
-    addLine(`  <span class="line-comment">  ${c.author}, ${c.date}</span>`, null, true);
+    addLine(`  <span class="line-highlight">${escapeHTML(c.hash)}</span> - ${escapeHTML(c.msg)}`, null, true);
+    addLine(`  <span class="line-comment">  ${escapeHTML(c.author)}, ${escapeHTML(c.date)}</span>`, null, true);
     addLine("", null, false);
   });
 }
@@ -151,13 +153,23 @@ export function showCatPicture() {
   }
   const src = pictures[Math.floor(Math.random() * pictures.length)];
 
+  // Built through DOM properties rather than a markup string: `src` is data,
+  // and assigning it to img.src can never escape an attribute the way an
+  // interpolated template literal could.
   const container = document.createElement("div");
   container.className = "line cat-picture";
-  container.innerHTML = `<div class="cat-frame"><img src="${src}" alt="a cat" class="cat-img" loading="lazy"></div>`;
+  const frame = document.createElement("div");
+  frame.className = "cat-frame";
+  const img = document.createElement("img");
+  img.src = src;
+  img.alt = "a cat";
+  img.className = "cat-img";
+  img.loading = "lazy";
+  frame.appendChild(img);
+  container.appendChild(frame);
   output.appendChild(container);
   scrollToBottom();
 
-  const img = container.querySelector("img");
   img.addEventListener("load", scrollToBottom);
 }
 
