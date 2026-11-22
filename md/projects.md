@@ -6,7 +6,7 @@
 
 [source.tube/spaceduck/neofsn](https://source.tube/spaceduck/neofsn)
 
-A spatial filesystem navigator for macOS — a modern homage to SGI's FSN, the 3D UNIX interface from Jurassic Park. Built with SwiftUI and SceneKit.
+A spatial filesystem navigator for macOS - a modern homage to SGI's FSN, the 3D UNIX interface from Jurassic Park. Built with SwiftUI and SceneKit.
 
 ## kfsn
 

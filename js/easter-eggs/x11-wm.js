@@ -1,4 +1,4 @@
-// x11-wm.js — the twm side of the startx easter egg: floating windows with
+// x11-wm.js - the twm side of the startx easter egg: floating windows with
 // teal focused titlebars, drag to move, a resize corner, iconify to the root,
 // f.delete, and the resurrection trick behind reopenWin. Knows nothing about
 // what any window contains. Styling lives in css/style.css under "X11 SESSION".
@@ -38,7 +38,7 @@ function makeWindow({ name, title, x, y, w, h, minW, minH, contentHTML }) {
 
   el.addEventListener("pointerdown", () => focusWin(win));
 
-  // Drag tracking via document-level listeners — pointer capture on form
+  // Drag tracking via document-level listeners - pointer capture on form
   // controls (the resize <button>) is unreliable across browsers.
   function trackDrag(onMove) {
     const move = ev => {
@@ -120,7 +120,7 @@ function destroyWin(win) {
   if (i !== -1) windows.splice(i, 1);
 }
 
-// Raise a window, resurrecting it if it was destroyed via Delete Window —
+// Raise a window, resurrecting it if it was destroyed via Delete Window  - 
 // the element and all its wiring survive detached in the closure.
 function reopenWin(win) {
   if (!windows.includes(win)) {

@@ -50,7 +50,7 @@ function showTabGhost() {
     ghost.textContent = suggestion;
     // Sits in normal flow right after the (hidden) sizer, so it's contiguous
     // with the typed text. The absolutely-positioned cursor overlays the
-    // boundary (the first ghost char), fish-style — no gap.
+    // boundary (the first ghost char), fish-style - no gap.
     inputSizer.insertAdjacentElement("afterend", ghost);
   }
 }
@@ -69,7 +69,7 @@ export function initInput(runCommand) {
     runCommand(val);
   }
 
-  // Delegated so it covers command tokens rendered at any point — the boot
+  // Delegated so it covers command tokens rendered at any point - the boot
   // hint, `help`, a did-you-mean suggestion.
   output.addEventListener("click", (e) => {
     const link = e.target.closest(".cmd-link");
@@ -134,8 +134,8 @@ export function initInput(runCommand) {
     cmdInput.focus();
   });
 
-  // Caret moves that don't change the value — arrow keys, Home/End, clicking
-  // into the text — fire selectionchange but not input. Re-sync the cursor so
+  // Caret moves that don't change the value - arrow keys, Home/End, clicking
+  // into the text - fire selectionchange but not input. Re-sync the cursor so
   // the block follows the caret, and refresh the ghost (drops it when the
   // caret leaves the end of the line).
   document.addEventListener("selectionchange", () => {

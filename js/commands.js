@@ -1,5 +1,5 @@
 // Command dispatch. runCommand reads the raw input, echoes it to the
-// output area, and dispatches to the appropriate handler — either an
+// output area, and dispatches to the appropriate handler - either an
 // inline response (for short commands) or an imported easter-egg module.
 
 import { output } from "./dom.js";
@@ -82,7 +82,7 @@ export function runCommand(raw) {
   } catch (err) {
     const detail = err && err.message ? err.message : String(err);
     addLine(`  internal error: ${escapeHTML(detail)}`, "line-error", true);
-    addLine("  the shell is still up — this one is a bug, not you", "line-comment", true);
+    addLine("  the shell is still up - this one is a bug, not you", "line-comment", true);
     addLine("", null, false);
     scrollToBottom();
     // The line above is for the visitor; the stack is for whoever is looking.
@@ -277,13 +277,13 @@ function dispatch(raw) {
     addLine("  visitor  tty1  " + new Date(state.pageLoadTime).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + "  (that's you)", null, true);
     addLine("", null, false);
   } else if (/^:(q|q!|wq|wq!|x)$/.test(cmd)) {
-    addLine("  E492: Not an editor command — you're not in vim.", "line-highlight", true);
+    addLine("  E492: Not an editor command - you're not in vim.", "line-highlight", true);
     addLine("  (I respect the reflex, though.)", "line-comment", true);
     addLine("", null, false);
   } else if (cmd === "telnet towel.blinkenlights.nl") {
     addLine("  Trying 94.142.241.111...", "line-system", true);
     addLine("  telnet: connect to address 94.142.241.111: Connection refused", "line-highlight", true);
-    addLine("  (a deep cut. sadly, no Star Wars here — try 'sl' instead.)", "line-comment", true);
+    addLine("  (a deep cut. sadly, no Star Wars here - try 'sl' instead.)", "line-comment", true);
     addLine("", null, false);
   } else if (cmd.startsWith("telnet ")) {
     addLine(`  telnet: could not resolve ${escapeHTML(cmd.slice(7).trim())}: Name or service not known`, "line-highlight", true);
@@ -386,7 +386,7 @@ function dispatch(raw) {
     runDmesg();
   } else if (cmd === "startx" || cmd === "xinit") {
     // Deferred, not imported at the top: the X session pulls in the window
-    // manager, the four clients, the xterm shell and the whole Netscape — 69K
+    // manager, the four clients, the xterm shell and the whole Netscape - 69K
     // of the 188K of JavaScript here, for something most visitors never run.
     // DOOM already loads js-dos this way. The catch matters because a dynamic
     // import fails asynchronously, so runCommand's try/catch cannot see it.
@@ -497,7 +497,7 @@ function dispatch(raw) {
     addSection(state.sections[cmd]);
   } else {
     addLine(`  command not found: ${escapeHTML(cmd)}`, "line-highlight", true);
-    // Suggest on the first word only — `expierence datapipe` should still
+    // Suggest on the first word only - `expierence datapipe` should still
     // offer `experience` rather than scoring the whole string.
     const guess = didYouMean(cmd.split(/\s+/)[0], state.REAL_COMMANDS);
     if (guess) {

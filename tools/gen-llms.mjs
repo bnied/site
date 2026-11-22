@@ -1,8 +1,8 @@
-// gen-llms.mjs — build /llms.txt and the per-section markdown it points at.
+// gen-llms.mjs - build /llms.txt and the per-section markdown it points at.
 //
 // llms.txt (https://llmstxt.org) is a link index: an H1, a summary blockquote,
 // then sections of links to markdown versions of a site's pages. This site has
-// one HTML page, but it is not really one document — it is six sections a
+// one HTML page, but it is not really one document - it is six sections a
 // visitor reaches by typing `about`, `skills`, `experience` and so on. So each
 // command gets its markdown file at the matching path, and llms.txt indexes
 // them: `about` in the terminal and /about.md are the same content.
@@ -29,7 +29,7 @@ const MD = "md";
 const entries = block => flatten(block, { keepHtml: true });
 
 // The sections a visitor can type, in the order `all` prints them. The file
-// name is the command name — that is the whole naming rule.
+// name is the command name - that is the whole naming rule.
 const SECTIONS = [
   { cmd: "about", title: "About", blurb: "Who I am and what I do." },
   { cmd: "skills", title: "Skills", blurb: "Technologies, grouped by area." },
@@ -53,7 +53,7 @@ const ACRONYMS = new Set(["ASE", "ACI", "SRE", "CKA", "IT", "QA"]);
 // Brands whose casing is not just a capital letter.
 const BRANDS = new Map([["LINKEDIN", "LinkedIn"]]);
 
-// The terminal shouts its headings — "ABOUT", "APPLE // ASE Cassandra". Case
+// The terminal shouts its headings - "ABOUT", "APPLE // ASE Cassandra". Case
 // them properly for markdown, word by word: a word containing any lowercase is
 // already cased and left alone (Cassandra, BSPRenderer, neofsn), a known
 // acronym stays shouted, a known brand gets its real casing, and anything else
@@ -70,7 +70,7 @@ function properCase(text) {
 
 // Lines that exist only to work the prompt, listed explicitly rather than
 // matched by pattern. An earlier version tested comment lines against
-// /^[a-z-]+(\s+[a-z-]+)*$/ to catch the run of role keys — which would also
+// /^[a-z-]+(\s+[a-z-]+)*$/ to catch the run of role keys - which would also
 // have matched any all-lowercase comment line and silently dropped it from the
 // resume. entries() merges consecutive comment lines, so the guidance and its
 // role list arrive as one entry; this matches its opening.
@@ -87,8 +87,8 @@ const isTerminalOnly = text => TERMINAL_ONLY.some(prefix => text.startsWith(pref
 /**
  * Render one section block as markdown.
  *
- * `subheads` names the classes that introduce a group in this section — a
- * company, a school, a project, a skills category — matching gen-noscript.mjs.
+ * `subheads` names the classes that introduce a group in this section - a
+ * company, a school, a project, a skills category - matching gen-noscript.mjs.
  * Everything else accented is emphasis, not structure, so a tagline stays a
  * paragraph rather than becoming a heading.
  */
@@ -100,7 +100,7 @@ function blockMd(block, { level = 2, subheads = [], skipTitle = false } = {}) {
     if (!text.trim()) continue;
     if (e.cls === "line-comment" && isTerminalOnly(text)) continue;
     // The file's own H1 already names the section, so its first heading is
-    // redundant — but only the first. PROJECTS also carries a CONTRIBUTIONS
+    // redundant - but only the first. PROJECTS also carries a CONTRIBUTIONS
     // heading partway down, and dropping that ran open-source contributions
     // straight on from personal projects with nothing between them.
     if (e.cls === "line-heading" && skipTitle && !titleSkipped) {
@@ -117,7 +117,7 @@ function blockMd(block, { level = 2, subheads = [], skipTitle = false } = {}) {
     const m = DATES_RE.exec(text);
     const heading = e.cls === "line-heading" || subheads.includes(e.cls);
     const body = m
-      ? `${heading ? properCase(m[1]) : m[1]} — ${m[2]}`
+      ? `${heading ? properCase(m[1]) : m[1]}, ${m[2]}`
       : (heading ? properCase(text) : text);
 
     if (e.cls === "line-heading") {

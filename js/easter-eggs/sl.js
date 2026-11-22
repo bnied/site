@@ -1,4 +1,4 @@
-// sl easter egg — animated ASCII steam locomotive chuffs across the terminal.
+// sl easter egg - animated ASCII steam locomotive chuffs across the terminal.
 
 import { output, terminal, cmdInput } from "../dom.js";
 import { scrollToBottom } from "../render.js";

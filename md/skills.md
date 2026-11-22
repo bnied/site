@@ -2,12 +2,22 @@
 
 > Technologies, grouped by area.
 
+## Distributed Databases
+
+- Cassandra at fleet scale: upgrades, schema and replication changes, performance tuning, incident response
+- PostgreSQL as a managed service: major-version rollouts and fleet-wide patching
+- Backup and restore design, including self-service restores
+
 ## Kubernetes & Containers
 
+- Self-healing Kubernetes automation in Go
 - Cluster provisioning from scratch, bare metal -> Kubernetes migrations
-- Helm charts, Docker Swarm -> Kubernetes, zero-downtime upgrades
+- Helm charts, operators, Kubespray; Docker Swarm -> Kubernetes, zero-downtime upgrades
 - Maintaining and repairing clusters for full lifetime
-- Event-driven Kubernetes automation
+
+## Observability
+
+- OpenTelemetry, metrics pipelines, SLO reporting, alerting, PagerDuty
 
 ## Configuration Management
 
@@ -20,7 +30,7 @@
 
 ## Languages
 
-- Python, Rust, Ruby
+- Go, Java (JDK 8 -> 25), Python, Rust, Ruby
 - C, C++, Objective-C, Kotlin, Swift
 
 ## Hardware & Infrastructure

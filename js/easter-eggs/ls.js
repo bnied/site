@@ -1,4 +1,4 @@
-// ls easter egg — fake directory listing with support for a handful of
+// ls easter egg - fake directory listing with support for a handful of
 // flag combinations (-l, -a, -s, -h, -1, -r, -t, -F).
 
 import { addLine } from "../render.js";

@@ -1,4 +1,4 @@
-// DOOM easter egg — lazy-loads the self-hosted js-dos emulator (vendor/js-dos)
+// DOOM easter egg - lazy-loads the self-hosted js-dos emulator (vendor/js-dos)
 // and runs the bundled DOOM shareware WAD. Press Esc twice to exit cleanly.
 
 import { cmdInput } from "../dom.js";
@@ -84,7 +84,7 @@ export function runDoom() {
     } catch (err) {
       // The message comes from the vendored emulator, so it is data like any
       // other: it reaches the terminal through addLine's innerHTML. The ??
-      // covers a thrown value with no message — a bare string prints itself,
+      // covers a thrown value with no message - a bare string prints itself,
       // and a thrown null must still print and still reach cleanup(), which
       // reading err.message off it would have skipped.
       addLine(`  Error: ${escapeHTML(String(err?.message ?? err))}`, "line-highlight", true);

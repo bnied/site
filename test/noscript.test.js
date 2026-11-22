@@ -6,7 +6,7 @@ test("index.html's noscript block is current with the section data", () => {
   const { html, sections, experience } = readSources();
   assert.equal(
     buildIndex(html, sections, experience), html,
-    "index.html is stale — run: node tools/gen-noscript.mjs",
+    "index.html is stale - run: node tools/gen-noscript.mjs",
   );
 });
 

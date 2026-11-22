@@ -127,7 +127,7 @@ test("clicking elsewhere in the output runs nothing", () => {
 });
 
 // The regression this file was written for. Focusing the input collapses a
-// document selection, so click-to-focus has to stand down while one exists —
+// document selection, so click-to-focus has to stand down while one exists  - 
 // otherwise dragging across a line of output to copy it clears on mouse-up.
 test("click-to-focus does not steal a selection", () => {
   reset();

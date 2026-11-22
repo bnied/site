@@ -1,4 +1,4 @@
-// highlight.js — literal substring highlighting for `grep` output. Pure: no DOM.
+// highlight.js - literal substring highlighting for `grep` output. Pure: no DOM.
 //
 // The search itself is a literal, case-insensitive `includes()`, so the
 // highlighting has to be literal too. Building a RegExp from the pattern got

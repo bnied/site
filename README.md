@@ -44,9 +44,9 @@ Pipeable commands: `echo`, `fortune`, `cat <section>`, `figlet`, `cowsay`, `lolc
 
 The phosphor-CRT look has three intensity levels, set with `crt`:
 
-- `crt off` — flat, plain terminal (max readability / low power)
-- `crt on` — default: curvature, bloom, glare, scanlines, phosphor afterglow
-- `crt max` — adds edge chromatic aberration and an occasional sync-roll
+- `crt off` - flat, plain terminal (max readability / low power)
+- `crt on` - default: curvature, bloom, glare, scanlines, phosphor afterglow
+- `crt max` - adds edge chromatic aberration and an occasional sync-roll
 
 The choice persists across visits (localStorage). All levels honor
 `prefers-reduced-motion`: animations freeze, the static look remains, and the
@@ -95,7 +95,7 @@ python3 -m http.server 8000
 
 ## Tests
 
-Pure logic (figlet, cowsay, the pipe engine) and the render layer have unit tests run by Node's built-in runner — no dependencies, no build:
+Pure logic (figlet, cowsay, the pipe engine) and the render layer have unit tests run by Node's built-in runner - no dependencies, no build:
 
 ```bash
 node --test
@@ -105,7 +105,7 @@ CI runs the same suite on every push and pull request; see `.forgejo/workflows/t
 
 ## Deploying
 
-The site is static — serving the repo root is the whole deployment. The server runs Caddy, configured by
+The site is static - serving the repo root is the whole deployment. The server runs Caddy, configured by
 `deploy/Caddyfile`: caching, compression, security headers, the themed 404, and hiding `.git` (the live site is a
 checkout). A timer on the server pulls `main` from source.tube every 5 minutes, so merging is deploying. A changed
 `deploy/Caddyfile` is checked with `caddy validate` first; if it fails, nothing is deployed and the old config keeps
@@ -113,7 +113,7 @@ running. The server itself is built by `bnied-dev.ks` and `bnied-dev-setup.sh` i
 
 `deploy/Caddyfile`'s comments carry the reasoning behind the caching and CSP policy.
 
-Regenerate the derived files whenever section content changes — both are
+Regenerate the derived files whenever section content changes - both are
 committed, and their tests fail if they drift from `data/`:
 
 ```bash

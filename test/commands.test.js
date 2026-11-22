@@ -26,7 +26,7 @@ const reset = () => {
 };
 const lines = () => output.children.map(c => ({ cls: c.className, html: c.innerHTML }));
 
-// state.sections is null until loadData() runs, so any section command throws —
+// state.sections is null until loadData() runs, so any section command throws  - 
 // the same shape of failure as the grep crash, without depending on that bug.
 test("a command that throws reports the error instead of dying silently", () => {
   reset();
@@ -55,7 +55,7 @@ test("the view still scrolls to the prompt after a failure", () => {
 
 test("the error message is escaped, not injected as markup", () => {
   reset();
-  // A getter that throws with markup in its message — the message reaches the
+  // A getter that throws with markup in its message - the message reaches the
   // page, so it has to be escaped like any other untrusted text.
   state.sections = { get about() { throw new Error('<img src=x onerror=alert(1)>'); } };
   quietly(() => runCommand("about"));

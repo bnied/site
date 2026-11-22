@@ -11,7 +11,7 @@ test("marks every occurrence, case-insensitively, keeping the original case", ()
     `${MARK}Kuber</span>netes and ${MARK}kuber</span>netes`);
 });
 
-test("metacharacters are literal, not regex — the old crash", () => {
+test("metacharacters are literal, not regex - the old crash", () => {
   // Each of these threw a SyntaxError when the pattern was compiled to a RegExp.
   for (const p of ["(", ")", "*", "+", "?", "[", "a)b"]) {
     assert.doesNotThrow(() => hl("a.b(c)+d[e]", p), `pattern ${p} should not throw`);

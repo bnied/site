@@ -1,4 +1,4 @@
-// ping easter egg — fake ICMP echo replies at 1 Hz, up to 4 pings or Esc to abort.
+// ping easter egg - fake ICMP echo replies at 1 Hz, up to 4 pings or Esc to abort.
 
 import { cmdInput } from "../dom.js";
 import { addLine, escapeHTML, scrollToBottom } from "../render.js";

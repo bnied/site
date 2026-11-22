@@ -1,4 +1,4 @@
-// dmesg easter egg — a kernel boot log built from the visitor's REAL
+// dmesg easter egg - a kernel boot log built from the visitor's REAL
 // environment (browser, GPU, screen, locale, ...). All formatting lives in
 // the pure dmesgText/parseBrowser/parseOS functions in textsources.js; this
 // module only probes the browser APIs and renders.

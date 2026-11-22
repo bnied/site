@@ -399,7 +399,7 @@ html, body {
 /* The MOTD fortune is the one accent line long enough to wrap. Hang its
    continuation under the text: the negative indent cancels the padding on the
    first line, whose two literal spaces already place it, and wrapped lines take
-   the padding. Scoped to the fortune — most line-accent output is art or table
+   the padding. Scoped to the fortune - most line-accent output is art or table
    rows that start at column zero and would be pulled left. */
 .line-motd {
   padding-left: 2ch;
@@ -424,7 +424,7 @@ html, body {
 .line-prompt {
   color: var(--text);
   /* Match #input-line's top margin so the echoed command lands exactly where
-     the live input prompt was — no vertical jump on submit. */
+     the live input prompt was - no vertical jump on submit. */
   margin-top: 0.4em;
 }
 
@@ -452,7 +452,7 @@ html, body {
   text-shadow: 0 0 12px var(--amber-glow), 0 0 30px rgba(255, 176, 0, 0.15);
 }
 
-/* Clickable command tokens (cmdlink.js). Underline and color only — no
+/* Clickable command tokens (cmdlink.js). Underline and color only - no
    padding or border-width that would shift the monospace grid and break the
    description columns in `help`. */
 .cmd-link {
@@ -496,7 +496,7 @@ html, body {
   border-bottom: 1px solid var(--p1-faint);
 }
 
-/* SEP_THIN divides subsections (PROJECTS / CONTRIBUTIONS) — one line, not two. */
+/* SEP_THIN divides subsections (PROJECTS / CONTRIBUTIONS) - one line, not two. */
 .line-rule-thin::before {
   height: 0;
   border-bottom: none;
@@ -511,7 +511,7 @@ html, body {
   content: none;
 }
 
-/* An unexpected exception out of a command — see runCommand in js/commands.js.
+/* An unexpected exception out of a command - see runCommand in js/commands.js.
    Distinct from line-highlight, which is ordinary "no such host" output: this
    one means the site itself broke. */
 .line-error {
@@ -1613,7 +1613,7 @@ html[data-crt="max"] #screen { animation: flicker 8s infinite, syncRoll 24s ease
 /* ═══ No-JS fallback ══════════════════════════════════════════
    The <noscript> body is only parsed when scripting is off, so #noscript
    exists exactly when the terminal cannot run. It covers the dead CRT rather
-   than sitting behind it. Plain, readable type — this is what a crawler, a
+   than sitting behind it. Plain, readable type - this is what a crawler, a
    link preview, and reader mode see. */
 #noscript {
   position: fixed;
@@ -1670,7 +1670,7 @@ html[data-crt="max"] #screen { animation: flicker 8s infinite, syncRoll 24s ease
 
 /* ═══ 404 ═════════════════════════════════════════════════════
    Served by Caddy for any unknown path (handle_errors 404). Static and
-   module-free — it should paint once and get out of the way — so it reuses the
+   module-free - it should paint once and get out of the way - so it reuses the
    variables above rather than shipping a second stylesheet. */
 #notfound {
   max-width: 46rem;

@@ -1,4 +1,4 @@
-# bnied.dev — a personal site. Nothing here is off limits to crawlers.
+# bnied.dev - a personal site. Nothing here is off limits to crawlers.
 # This file exists mainly so a crawl does not take a 404 on every visit.
 
 User-agent: *

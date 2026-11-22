@@ -1,6 +1,6 @@
 # Shutterstock, Inc
 
-**Site Reliability Engineer — 2013 - 2015**
+**Site Reliability Engineer, 2013 - 2015**
 
 - Contributed manifests and modules to the Puppet configuration management tree to facilitate deployment of new technologies and services
 - Architected the solution that let Puppet configuration management scale beyond a single master node

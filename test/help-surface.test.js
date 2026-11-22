@@ -6,8 +6,8 @@ import { BASE_COMMANDS, REAL_COMMANDS } from "../js/data.js";
 const help = JSON.parse(readFileSync(new URL("../data/help.json", import.meta.url)));
 const documented = help.filter(l => l.cmd).map(l => l.cmd);
 
-// One direction only. Most commands are deliberately undocumented — the decoys
-// are meant to be stumbled into — so help being a subset is the design. What
+// One direction only. Most commands are deliberately undocumented - the decoys
+// are meant to be stumbled into - so help being a subset is the design. What
 // must not happen is help advertising a command that no longer exists.
 test("help does not document a command that does not exist", () => {
   for (const cmd of documented) {

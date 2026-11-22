@@ -1,6 +1,6 @@
 # Work Market, Inc
 
-**Senior DevOps Engineer — 2015 - 2016**
+**Senior DevOps Engineer, 2015 - 2016**
 
 - Contributed manifests and modules to the Puppet configuration management tree to facilitate deployment of new technologies and services
 - Contributed code to the Fabric tree for administration tasks and code deployments

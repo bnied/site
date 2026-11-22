@@ -10,10 +10,10 @@ const expKeys = Object.keys(expData);
 test("pdfEscape handles delimiters, WinAnsi specials, and exotic chars", () => {
   assert.equal(pdfEscape("a(b)c\\d"), "a\\(b\\)c\\\\d");
   assert.equal(pdfEscape("•"), "\\225");
-  assert.equal(pdfEscape("—"), "\\227");
+  assert.equal(pdfEscape("\u2014"), "\\227");
   assert.equal(pdfEscape("中"), "-");
   // output is pure ASCII
-  assert.ok([...pdfEscape("héllo — •")].every(c => c.charCodeAt(0) < 128));
+  assert.ok([...pdfEscape("héllo \u2014 •")].every(c => c.charCodeAt(0) < 128));
 });
 
 test("wrapText fits measured widths and loses no words", () => {
@@ -33,8 +33,8 @@ test("resumeModel distills site data with re-flowed bullets", () => {
   const cassandra = model.find(i => i.t === "sub" && /Cassandra/.test(i.left));
   assert.equal(cassandra.right, "2021 - Present");
   // hard-wrapped terminal bullets are re-flowed into single strings
-  const daemon = model.find(i => i.t === "bullet" && i.s.startsWith("Wrote daemon to monitor Cassandra"));
-  assert.ok(daemon.s.endsWith("past pre-configured durations"));
+  const chatops = model.find(i => i.t === "bullet" && i.s.startsWith("Owned the group's Slackbot"));
+  assert.ok(chatops.s.endsWith("~300 projects and fixes to date"));
   // no HTML, no leftover entities anywhere
   for (const item of model) {
     const s = (item.s || "") + (item.left || "") + (item.label || "");

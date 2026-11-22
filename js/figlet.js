@@ -1,4 +1,4 @@
-// Pure block-ASCII text renderer. No DOM/fetch — the font data is injected
+// Pure block-ASCII text renderer. No DOM/fetch - the font data is injected
 // (browser passes state.DATA.figletFont; tests pass the parsed JSON). Folds
 // input to uppercase, looks up each character's glyph (fallback for unknown
 // chars), and concatenates row-by-row with a one-space gutter between glyphs.

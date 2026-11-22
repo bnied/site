@@ -1,12 +1,12 @@
 # CI for SourceTube (Forgejo Actions).
 #
-# Runs on UBI 10 — RHEL 10 userland, matching the AlmaLinux 10.x prod server.
+# Runs on UBI 10 - RHEL 10 userland, matching the AlmaLinux 10.x prod server.
 # The nodejs-22 image ships Node, so there is no setup-node step, and the suite
 # is node --test over plain ESM with no dependencies: nothing to install, and
 # nothing to cache.
 #
 # The commit status Forgejo publishes is "<workflow> / <job> (<event>)", so the
-# two names below are the contract that branch protection matches on — here,
+# two names below are the contract that branch protection matches on - here,
 # "ci / tests (pull_request)". Renaming either half silently leaves protected
 # PRs waiting on a check that will never report, so treat them as permanent.
 #

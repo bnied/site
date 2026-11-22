@@ -1,8 +1,8 @@
-// xterm-shell.js — pure command dispatch for the startx easter egg's xterm
+// xterm-shell.js - pure command dispatch for the startx easter egg's xterm
 // window. Reuses the pipe engine for the site's text commands (a single
 // command is just a one-stage pipeline) and adds what a shell under X needs:
 // exit closes the window, X11 programs error because X is already running,
-// and console-only programs refuse to start. No DOM — testable in node.
+// and console-only programs refuse to start. No DOM - testable in node.
 
 import { runPipeline } from "./pipeline.js";
 import { plainText } from "./sections-model.js";
@@ -35,7 +35,7 @@ export function xtermRespond(raw, ctx) {
     return { lines: [
       "-bash: fork: retry: Resource temporarily unavailable",
       "-bash: fork: Interrupted system call",
-      "(nice try. the duck has ulimits — even under X.)",
+      "(nice try. the duck has ulimits - even under X.)",
     ] };
   }
 
@@ -56,14 +56,14 @@ export function xtermRespond(raw, ctx) {
   if (cmd === "netscape" || cmd === "mosaic") {
     return {
       action: "open:netscape",
-      lines: ["netscape: lock file /home/visitor/.netscape/lock exists — raising the running browser."],
+      lines: ["netscape: lock file /home/visitor/.netscape/lock exists - raising the running browser."],
     };
   }
 
   if (CONSOLE_ONLY.has(cmd.split(" ")[0])) {
     return { lines: [
       `${cmd.split(" ")[0]}: cannot open console device (running under X)`,
-      "(quit the session — Twm menu > Exit — and run it from the terminal)",
+      "(quit the session - Twm menu > Exit - and run it from the terminal)",
     ] };
   }
 
@@ -106,7 +106,7 @@ export function xtermRespond(raw, ctx) {
   if (cmd === "nano") return { lines: ["Finally, a sensible choice."] };
   if (/^:(q|q!|wq|wq!|x)$/.test(cmd)) {
     return { lines: [
-      "E492: Not an editor command — you're not in vim.",
+      "E492: Not an editor command - you're not in vim.",
       "(I respect the reflex, though.)",
     ] };
   }

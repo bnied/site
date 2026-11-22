@@ -1,4 +1,4 @@
-// shutdown / reboot easter egg — fake systemd shutdown, fade to black,
+// shutdown / reboot easter egg - fake systemd shutdown, fade to black,
 // and (if rebooting) restart the boot sequence.
 
 import { output } from "../dom.js";

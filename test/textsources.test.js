@@ -64,7 +64,7 @@ test("neofetchText renders plain ascii + info including uptime/theme/locale", ()
   assert.ok(joined.includes("Theme: amber"));
   assert.ok(joined.includes("Locale: en-GB"));
   assert.ok(joined.includes("Uptime: 1 mins"));
-  // plain text — no HTML spans
+  // plain text - no HTML spans
   assert.ok(!joined.includes("<span"));
 });
 

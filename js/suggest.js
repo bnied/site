@@ -1,4 +1,4 @@
-// "did you mean?" matching for unknown commands. Pure — no DOM.
+// "did you mean?" matching for unknown commands. Pure - no DOM.
 //
 // Matched against state.REAL_COMMANDS (the documented surface), never the full
 // state.COMMANDS list: that one is padded with easter-egg decoys, and
@@ -22,7 +22,7 @@ export function levenshtein(a, b) {
 }
 
 // Closest command within an edit-distance budget, or null. Short tokens get a
-// tighter budget — at 2 edits every 3-letter word is "close" to every other.
+// tighter budget - at 2 edits every 3-letter word is "close" to every other.
 export function didYouMean(token, commands) {
   if (!token) return null;
   const t = String(token).toLowerCase();

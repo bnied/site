@@ -1,9 +1,10 @@
 # Apple // ACI Postgres
 
-**Site Reliability Engineer — 2020 - 2021**
+**Site Reliability Engineer, 2020 - 2021**
 
 - Planned & executed migration of all 2000+ customer PostgreSQL instances to a newer major version ahead of end-of-life, coordinating with many other teams to ensure the rollout landed safely and completely
-- Planned & executed the effort to offer a newer PostgreSQL version than the current edition, as part of a larger upgrade project targeting all customer instances within 6 months
+- Led the build and release of a newer PostgreSQL major version, from build pipelines through production enablement
+- Retired legacy PostgreSQL versions, added new instance sizes, and wrote the customer-facing docs and setup guides
 - Added failure-rate and latency alerting across the Postgres control plane: API, monitoring, and dashboard services
 - Migrated the team's production automation stack onto Kubernetes and enhanced automated bad-node handling
 - Devised, wrote, and presented a stability-validation procedure letting services prove their stability to the organization and bypass internal freeze directives during critical periods

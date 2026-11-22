@@ -58,7 +58,7 @@ test("the cat picture is built through DOM properties, not a markup string", () 
   const frame = output.children.at(-1).children[0];
   const img = frame.children[0];
   assert.equal(img.tagName, "IMG");
-  // The payload is a literal filename now — nothing was parsed as markup.
+  // The payload is a literal filename now - nothing was parsed as markup.
   // getAttribute, not img.src: the DOM getter resolves src to an absolute URL,
   // and a stub that doesn't would make the old assertion stub-only.
   assert.equal(img.getAttribute("src"), '"><img src=x onerror=alert(1)>');
