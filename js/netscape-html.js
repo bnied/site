@@ -1,7 +1,7 @@
-// netscape-html.js — pure generator for the startx easter egg's "graphical
+// netscape-html.js - pure generator for the startx easter egg's "graphical
 // site". Converts the terminal's section JSON into period-correct mid-90s
 // HTML pages (bitmap type, <hr> rules, bordered tables, <blink>, an under-
-// construction banner, a hit counter). No DOM access — testable in node.
+// construction banner, a hit counter). No DOM access - testable in node.
 
 import { IDENTITY, DATES_RE, plainText, entries as flatten } from "./sections-model.js";
 
@@ -152,7 +152,7 @@ function homeHtml() {
   ].join("\n");
 }
 
-// Help > About Netscape — the classic about: page, gently forged.
+// Help > About Netscape - the classic about: page, gently forged.
 function aboutNetscapeHtml() {
   return [
     "<center>",

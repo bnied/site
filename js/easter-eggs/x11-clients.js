@@ -1,4 +1,4 @@
-// x11-clients.js — the little X clients on the twm root menu: xclock, xeyes,
+// x11-clients.js - the little X clients on the twm root menu: xclock, xeyes,
 // xload and xcalc. Each is a singleton that raises its existing window rather
 // than opening a second one, matching how they behave from a real root menu.
 // The window plumbing comes from x11-wm.js; xcalc's key logic from js/xcalc.js.
@@ -230,7 +230,7 @@ function openXcalc() {
     openXload,
     openXcalc,
     // The session owns the pointermove listener xeyes tracks, and both the
-    // clock and the load chart run on intervals — all three outlive their
+    // clock and the load chart run on intervals - all three outlive their
     // windows, so the session has to stop them when X goes down.
     destroy() {
       clearInterval(clockTimer);

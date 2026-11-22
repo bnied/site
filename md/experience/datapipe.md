@@ -1,6 +1,6 @@
 # Datapipe, Inc
 
-**Datacenter Technician / Operational Support — 2008 - 2013**
+**Datacenter Technician / Operational Support, 2008 - 2013**
 
 - Designed, implemented, and maintained the new UNIX provisioning system that replaced the company's previous solution
 - Tested Linux distributions for hardware compatibility issues and resolved any issues surfaced in testing

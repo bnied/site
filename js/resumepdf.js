@@ -1,4 +1,4 @@
-// resumepdf.js — dependency-free PDF resume generator. Pure: no DOM.
+// resumepdf.js - dependency-free PDF resume generator. Pure: no DOM.
 import { IDENTITY, DATES_RE, entries } from "./sections-model.js";
 //
 // resumeModel() distills the site's section JSON (the same data the terminal
@@ -297,7 +297,7 @@ export function resumePdf(sections, experienceDetail, expKeys, dateStr) {
 
   const total = pages.length;
   pages.forEach((pageOps, i) => {
-    const left = `${IDENTITY.name} — generated from bnied.dev, ${dateStr}`;
+    const left = `${IDENTITY.name} - generated from bnied.dev, ${dateStr}`;
     const right = `${i + 1}/${total}`;
     const rw = textWidth(right, false, 7.5);
     pageOps.push(`${SOFT} g BT /F1 7.5 Tf ${MARGIN} 40 Td (${pdfEscape(left)}) Tj ET`);

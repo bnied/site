@@ -7,7 +7,7 @@ const files = llmsFiles(sections, experience);
 
 test("every generated file is current with the section data", () => {
   for (const [path, body] of files) {
-    assert.equal(read(path), body, `${path} is stale — run: npm run llms`);
+    assert.equal(read(path), body, `${path} is stale - run: npm run llms`);
   }
 });
 
@@ -50,7 +50,7 @@ test("the markdown files are named after the commands that print them", () => {
 test("each role file carries its own bullets", () => {
   const cassandra = roleMd(experience["apple-cassandra"]);
   assert.match(cassandra, /^# Apple \/\/ ASE Cassandra$/m);
-  assert.match(cassandra, /^\*\*Site Reliability Engineer — 2021 - Present\*\*$/m);
+  assert.match(cassandra, /^\*\*Site Reliability Engineer, 2021 - Present\*\*$/m);
   assert.match(cassandra, /^- Owned the group's Slackbot/m);
   // ...and only its own: the summary file no longer inlines them
   assert.ok(!sectionMd("experience", sections, experience).includes("Owned the group's Slackbot"));
@@ -58,10 +58,10 @@ test("each role file carries its own bullets", () => {
 
 test("shouted headings are cased properly, without mangling names", () => {
   const exp = sectionMd("experience", sections, experience);
-  assert.match(exp, /^## Apple — 2018 - Present$/m, "APPLE -> Apple");
-  assert.match(exp, /^## LinkedIn, Inc — 2016 - 2018$/m, "LINKEDIN, INC -> LinkedIn, Inc");
-  assert.match(exp, /^## Work Market, Inc — 2015 - 2016$/m);
-  // acronyms stay shouted, and an already-cased word is never touched —
+  assert.match(exp, /^## Apple, 2018 - Present$/m, "APPLE -> Apple");
+  assert.match(exp, /^## LinkedIn, Inc, 2016 - 2018$/m, "LINKEDIN, INC -> LinkedIn, Inc");
+  assert.match(exp, /^## Work Market, Inc, 2015 - 2016$/m);
+  // acronyms stay shouted, and an already-cased word is never touched  - 
   // the per-role headings live in their own files now
   assert.match(roleMd(experience["apple-cassandra"]), /^# Apple \/\/ ASE Cassandra$/m);
   assert.match(roleMd(experience["apple-postgres"]), /^# Apple \/\/ ACI Postgres$/m);

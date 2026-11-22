@@ -1,19 +1,19 @@
 // Pure assembly of the ordered boot line list: BIOS/POST lines, the ASCII name,
 // the profile, and an MOTD-style login fortune. No DOM, no randomness (the
-// chosen fortune is injected) — so the assembly is unit-tested.
+// chosen fortune is injected) - so the assembly is unit-tested.
 
 import { linkifyCommand } from "./cmdlink.js";
 
 // Where a first-time visitor should go before they've read `help`. Each is
 // linkified on its own and joined, rather than chaining linkifyCommand over one
-// string — a later name could otherwise match inside earlier injected markup.
+// string - a later name could otherwise match inside earlier injected markup.
 export const START_HERE = ["about", "projects", "resume"];
 
 // Body lines are indented two columns; the MOTD rules start at column zero.
 const INDENT = "  ";
 
 // The MOTD rules bracket the fortune, so they're cut to its width rather than a
-// fixed one — fortunes vary from ~20 to ~100 columns and a fixed rule either
+// fixed one - fortunes vary from ~20 to ~100 columns and a fixed rule either
 // falls short of the long ones or overhangs the short ones. The rule runs one
 // indent past each end of the text so the overhang is even on both sides.
 function ruleFor(text) {

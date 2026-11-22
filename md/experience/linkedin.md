@@ -1,6 +1,6 @@
 # LinkedIn, Inc
 
-**Senior Site Reliability Engineer — 2016 - 2018**
+**Senior Site Reliability Engineer, 2016 - 2018**
 
 - Led a team of engineers building host-level chaos engineering as part of LinkedIn's Waterbear initiative, measurably improving infrastructure reliability and availability
 - Wrote the code enabling CPU-level and network-level chaos engineering for Waterbear

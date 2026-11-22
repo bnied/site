@@ -6,7 +6,7 @@ import { resolve, dirname, join, relative } from "node:path";
 const ROOT = resolve(import.meta.dirname, "..");
 
 // Walk the *static* import graph. A dynamic import() is deliberately not
-// followed — that is the point of this file.
+// followed - that is the point of this file.
 function staticGraph(entry) {
   const seen = new Set();
   const visit = file => {
@@ -40,7 +40,7 @@ const DEFERRED = [
 test("the X11 and Netscape modules stay out of the initial load", () => {
   const eager = staticGraph("js/main.js");
   for (const mod of DEFERRED) {
-    assert.ok(!eager.has(mod), `${mod} is statically reachable from main.js — it should be behind the dynamic import in commands.js`);
+    assert.ok(!eager.has(mod), `${mod} is statically reachable from main.js - it should be behind the dynamic import in commands.js`);
   }
 });
 

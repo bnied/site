@@ -6,7 +6,7 @@
 // today, and that is worth keeping for a site with no build step.
 
 // Ids the real index.html defines. getElementById returns null for anything
-// else unless it has actually been inserted — input.js looks up #tab-ghost to
+// else unless it has actually been inserted - input.js looks up #tab-ghost to
 // decide whether a ghost exists, so inventing one would defeat the test.
 const PAGE_IDS = [
   "output", "cmd-input", "terminal", "input-sizer", "cursor", "noise", "input-line",
@@ -106,7 +106,7 @@ export function emit(target, type, event = {}) {
 
 /**
  * Install the stub globals. Must run before importing anything that reaches
- * js/dom.js, which resolves its element references at module load — so callers
+ * js/dom.js, which resolves its element references at module load - so callers
  * import the module under test dynamically, after calling this.
  *
  * @returns {{ byId: Map, doc: object, setSelection: (s: string) => void }}

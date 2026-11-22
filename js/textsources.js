@@ -1,4 +1,4 @@
-// textsources.js — pure, DOM-free plain-text generators for terminal commands.
+// textsources.js - pure, DOM-free plain-text generators for terminal commands.
 // No imports from dom/render/state; no document/window/navigator/Date.now.
 // All time-dependent functions receive `now` (Date) and other env values as
 // explicit parameters so they can be tested deterministically and later piped.
@@ -76,7 +76,7 @@ export function uptimeText(now, pageLoadTime) {
 
 /**
  * Build ls output rows from a flag/args string (everything after "ls").
- * Returns an array of { text, cls } objects — NO leading two-space indent,
+ * Returns an array of { text, cls } objects - NO leading two-space indent,
  * NO trailing blank-line entry.
  *
  * @param {string} args  e.g. " -la", "-1", ""
@@ -259,7 +259,7 @@ export function yesText(args) {
   const word = args.trim() || "y";
   const lines = Array(YES_LINES).fill(word);
   lines.push("^C");
-  lines.push("(that could have gone on forever — you're welcome)");
+  lines.push("(that could have gone on forever - you're welcome)");
   return lines;
 }
 
@@ -287,7 +287,7 @@ export function resumeText(sections, experienceDetail, expKeys, now) {
 
   const blocks = [
     { block: sections.about }, { block: sections.contact }, { block: sections.skills },
-    // the overview's line-comment tail is terminal usage hints — not resume content
+    // the overview's line-comment tail is terminal usage hints - not resume content
     { block: sections.experience, dropComments: true },
     ...expKeys.map(k => ({ block: experienceDetail[k] })),
     { block: sections.projects }, { block: sections.education },
@@ -386,7 +386,7 @@ export function dmesgText(env) {
 
   push(`SPACEDUCK/Linux version 1.0.0-spaceduck (visitor@bnied.dev) (${env.browser.name} ${env.browser.version})`);
   push("Command line: BOOT_IMAGE=/boot/bnied.dev root=/dev/duck0 ro quiet splash");
-  push(`Booting on ${env.os} — yes, this is really your machine`);
+  push(`Booting on ${env.os} - yes, this is really your machine`);
   push(env.cores
     ? `smp: Brought up 1 node, ${env.cores} CPUs (JavaScript will use one of them)`
     : "smp: CPU count undisclosed (browser is shy)");
@@ -402,7 +402,7 @@ export function dmesgText(env) {
   push(`backlight: prefers-color-scheme=${env.dark ? "dark" : "light"}, prefers-reduced-motion=${env.reducedMotion ? "reduce" : "no-preference"}`);
   push(env.touchPoints > 0
     ? `input: touchscreen detected (${env.touchPoints} touch points)`
-    : "input: no touchscreen — mouse and keyboard, as nature intended");
+    : "input: no touchscreen - mouse and keyboard, as nature intended");
   push(`duck0: link ${env.online ? "up" : "DOWN"}${env.connection ? ` (${env.connection})` : ""}, 1000 Mbps full duplex (unverified)`);
   push(`dmesg: read complete. up ${Math.floor(env.uptimeSec)}s. all systems quacking.`);
 

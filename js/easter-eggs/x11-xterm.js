@@ -1,4 +1,4 @@
-// x11-xterm.js — a real shell in a twm window. Commands run through the same
+// x11-xterm.js - a real shell in a twm window. Commands run through the same
 // pipe engine as the main terminal (js/xterm-shell.js): exit closes the window,
 // startx errors because X is already running, xterm spawns another xterm, and
 // the X clients open (or raise) their own windows via openApp.

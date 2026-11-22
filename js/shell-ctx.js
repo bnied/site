@@ -1,4 +1,4 @@
-// shell-ctx.js — the one place the command context is built. The main terminal
+// shell-ctx.js - the one place the command context is built. The main terminal
 // (js/commands.js) and the xterm under X (js/easter-eggs/x11-xterm.js) run the
 // same pipe engine, and this object is the whole environment that engine sees.
 // Building it twice is how the two shells would silently drift apart: a field

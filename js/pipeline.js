@@ -1,7 +1,7 @@
 // Pipe engine. Splits raw input on `|`, runs the first stage as a source
 // (input === null) and each subsequent stage as a filter (input = prior
 // stage's plain-text lines). Returns plain text plus a `colorize` flag set
-// by lolcat. No DOM — escaping and rainbow rendering happen in commands.js.
+// by lolcat. No DOM - escaping and rainbow rendering happen in commands.js.
 
 import { figletText } from "./figlet.js";
 import { cowsayText } from "./cowsay.js";
@@ -10,7 +10,7 @@ import {
   psText, freeText, dfText, yesText, dmesgText,
 } from "./textsources.js";
 
-// Note: there is no quote handling — `echo "a|b"` is two stages, not one.
+// Note: there is no quote handling - `echo "a|b"` is two stages, not one.
 // Deliberate: the pipeline surface is a dozen toy commands, none of which take
 // quoted arguments, so a tokenizer would be more machinery than the engine.
 export function hasPipe(raw) {

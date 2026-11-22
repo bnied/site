@@ -6,7 +6,7 @@ import { join } from "node:path";
 // The terminal reflows hard-wrapped section prose (js/sections-model.js), and
 // a new bullet is recognized only by `cls: "line-bullet"` on its first line:
 // an unclassed line following a bullet folds into it. Authoring a bullet start
-// without the class silently merges two entries — visible on the terminal, and
+// without the class silently merges two entries - visible on the terminal, and
 // in the resume PDF, the Netscape pages, and the noscript fallback, all of
 // which flatten the same way. This lint catches the convention slip.
 

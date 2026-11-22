@@ -4,27 +4,34 @@
 
 ## Distributed Databases
 
-- Cassandra at fleet scale: major version upgrades through Paxos v2, replication-factor schema changes, repair and compaction workflows, incident diagnosis, and a runbook per alert class
-- Managed PostgreSQL: major-version rollouts, fleet patch strategy, instance size tiers, self-service mTLS backup and restore
+- Cassandra at fleet scale: upgrades, schema and replication changes, performance tuning, incident response
+- PostgreSQL as a managed service: major-version rollouts and fleet-wide patching
+- Backup and restore design, including self-service restores
 
-## Kubernetes & Automation
+## Kubernetes & Containers
 
-- Self-healing Go controllers: database-pod replacement and node remediation with throttling, serialized replacement, and informer-based resync
-- Kubernetes operators, Helm, Kubespray; bare-metal and Swarm -> Kubernetes migrations with zero-downtime upgrades
-- kubectl plugins and shared Go libraries; Downward API config
+- Self-healing Kubernetes automation in Go
+- Cluster provisioning from scratch, bare metal -> Kubernetes migrations
+- Helm charts, operators, Kubespray; Docker Swarm -> Kubernetes, zero-downtime upgrades
+- Maintaining and repairing clusters for full lifetime
+
+## Observability
+
+- OpenTelemetry, metrics pipelines, SLO reporting, alerting, PagerDuty
+
+## Configuration Management
+
+- Puppet, Chef, Saltstack
+
+## Operating Systems
+
+- RHEL, Oracle Linux, CentOS, Fedora, Ubuntu
+- macOS, FreeBSD, OpenBSD
 
 ## Languages
 
-- Go (controllers, CLIs, shared libraries), Java (JDK 8 -> 25), Python, TypeScript + Svelte 5 frontends, Rust on the side
-
-## Observability & Reliability
-
-- OpenTelemetry, metrics pipelines, SLO reporting, alert-noise reduction, PagerDuty integrations, incident taxonomies
-
-## Configuration & Operating Systems
-
-- Puppet, Chef, Saltstack; TOML-driven operational definitions and CI image pipelines (BuildKit, CVE patching)
-- macOS, FreeBSD, OpenBSD; RHEL 9 and Ubuntu container images
+- Go, Java (JDK 8 -> 25), Python, Rust, Ruby
+- C, C++, Objective-C, Kotlin, Swift
 
 ## Hardware & Infrastructure
 

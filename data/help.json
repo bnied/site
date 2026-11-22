@@ -24,7 +24,7 @@
   { "text": "  tip: press &lt;Tab&gt; to autocomplete", "cls": "line-comment" },
   { "text": "  tip: pipe commands together, e.g. fortune | cowsay", "cls": "line-comment" },
   { "text": "" },
-  { "text": "  this list isn't everything — plenty of ordinary Linux", "cls": "line-comment" },
+  { "text": "  this list isn't everything - plenty of ordinary Linux", "cls": "line-comment" },
   { "text": "  commands work here too. go poke at it.", "cls": "line-comment" },
   { "text": "" }
 ]

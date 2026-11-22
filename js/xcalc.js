@@ -1,7 +1,7 @@
-// xcalc.js — pure TI-30-style calculator engine for the startx xcalc window,
+// xcalc.js - pure TI-30-style calculator engine for the startx xcalc window,
 // modeled on xcalc(1)'s default mode: AOS operator precedence (y^x over ×÷
 // over +−), parentheses, INV-shifted functions, DRG angle modes, and the
-// STO/RCL/SUM/EXC memory keys. No DOM — testable in node.
+// STO/RCL/SUM/EXC memory keys. No DOM - testable in node.
 //
 // xcalcPress(state, key) -> new state. Read state.display for the readout
 // and state.drg / state.inv / state.memSet for the indicator row.

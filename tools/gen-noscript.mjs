@@ -1,4 +1,4 @@
-// gen-noscript.mjs — build the static <noscript> fallback from the section
+// gen-noscript.mjs - build the static <noscript> fallback from the section
 // JSON and splice it into index.html between the NOSCRIPT markers.
 //
 // The site renders everything client-side, so without JavaScript there is
@@ -31,7 +31,7 @@ function esc(s) {
 }
 
 // Render one section block. `subheads` names the classes that introduce a
-// group in this section — a company, a school, a project, a skills category —
+// group in this section - a company, a school, a project, a skills category  - 
 // which become headings; every other accented line is emphasis, not structure,
 // so a tagline or a contact row stays a paragraph. Bullets are collected into
 // a <ul> so the list is a list to a screen reader and to a crawler.
@@ -59,7 +59,7 @@ function blockHtml(block, { headingLevel = 2, subheads = [] } = {}) {
     } else if (subheads.includes(e.cls)) {
       out.push(`<h${headingLevel + 1}>${body}</h${headingLevel + 1}>`);
     } else if (e.cls === "line-link") {
-      // Authored HTML — the anchor is the point of the line.
+      // Authored HTML - the anchor is the point of the line.
       out.push(`<p class="link">${e.text}</p>`);
     } else if (e.cls === "line-accent" || e.cls === "line-highlight") {
       out.push(`<p><strong>${body}</strong></p>`);
@@ -121,7 +121,7 @@ if (process.argv[1] && import.meta.url === `file://${process.argv[1]}`) {
   const next = buildIndex(html, sections, experience);
   if (process.argv.includes("--check")) {
     if (next !== html) {
-      console.error("index.html is stale — run: node tools/gen-noscript.mjs");
+      console.error("index.html is stale - run: node tools/gen-noscript.mjs");
       process.exit(1);
     }
     console.log("index.html noscript block is current");

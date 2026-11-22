@@ -1,4 +1,4 @@
-// traceroute / tracert easter egg — animated fake network hops.
+// traceroute / tracert easter egg - animated fake network hops.
 
 import { cmdInput } from "../dom.js";
 import { addLine, escapeHTML, pad, scrollToBottom } from "../render.js";

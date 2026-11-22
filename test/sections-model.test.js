@@ -14,7 +14,7 @@ test("reflow folds hard-wrapped prose into one line and marks it flowable", () =
     { text: "  Experienced. Independent.", cls: "line-accent" },
   ]);
   const texts = out.map(l => l.text);
-  // separators, headings and blanks survive — the block stays renderable
+  // separators, headings and blanks survive - the block stays renderable
   assert.deepEqual(texts.slice(0, 3), ["SEP", "  ABOUT", ""]);
   assert.equal(texts[3],
     "  Site Reliability Engineer with over a decade of professional experience " +

@@ -36,7 +36,7 @@ test("skills render as a bordered category table", () => {
   // a bullet start missing its line-bullet class folds into the previous
   // bullet; pin a second bullet so that can't regress silently (skills
   // categories are table cells with <br>-separated lines)
-  assert.ok(pages.skills.html.includes("<br>Managed PostgreSQL: major-version rollouts, fleet patch strategy, instance size tiers, self-service mTLS backup and restore</td>"));
+  assert.ok(pages.skills.html.includes("<br>PostgreSQL as a managed service: major-version rollouts and fleet-wide patching<br>"));
 });
 
 test("experience splits roles with italic dates and re-flowed bullets", () => {
@@ -45,7 +45,7 @@ test("experience splits roles with italic dates and re-flowed bullets", () => {
   assert.ok(html.includes("<i>Site Reliability Engineer, 2021 - Present</i>"));
   assert.ok(html.includes("<h3>DATAPIPE, INC</h3>"));
   // continuation lines merged into single <li>
-  assert.ok(html.includes("<li>Owned the group's Slackbot, growing it from a skunkworks project into the team's primary ChatOps platform: nodetool/JMX runs with four-eyes approval and change-freeze gating, PagerDuty paging, token-ring and disk-usage visualizations, and a full web UI rewrite — ~300 projects and fixes to date</li>"));
+  assert.ok(html.includes("<li>Owned the group's Slackbot, growing it from a skunkworks project into the team's primary ChatOps platform for operating Cassandra fleets: peer-approved cluster operations, change-freeze enforcement, on-call paging, cluster visualizations, and a full web UI, with ~300 projects and fixes to date</li>"));
   // terminal usage hints never make it in
   assert.ok(!html.includes("For details, run"));
 });

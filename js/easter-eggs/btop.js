@@ -1,4 +1,4 @@
-// btop easter egg — animated system monitor with CPU bars, sparklines,
+// btop easter egg - animated system monitor with CPU bars, sparklines,
 // memory bars, and a fake process table. Triggered by `top`, `htop`, `btop`.
 
 import { output, cmdInput } from "../dom.js";
@@ -21,8 +21,8 @@ export function runBtop() {
 
   const processes = (state.DATA.btopProcesses || []).map(p => ({
     // Defaults on the copy, same ?? "" / ?? 0 as the docker and kubectl
-    // tables: a missing mem makes the first render throw — after the input
-    // line has been hidden, before the 'q' handler exists — which wedges the
+    // tables: a missing mem makes the first render throw - after the input
+    // line has been hidden, before the 'q' handler exists - which wedges the
     // terminal with no way to quit, and a missing user/cmd prints undefined.
     pid: 0, user: "", cmd: "", cpu: 0, mem: 0, ...p,
   }));

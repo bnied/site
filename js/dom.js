@@ -1,5 +1,5 @@
 // DOM element references, resolved once at module load.
-// Safe because modules are deferred — the DOM is parsed before any
+// Safe because modules are deferred - the DOM is parsed before any
 // module code runs.
 
 export const output      = document.getElementById("output");

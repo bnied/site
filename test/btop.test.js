@@ -11,7 +11,7 @@ const { state } = await import("../js/state.js");
 const doc = globalThis.document;
 const output = byId.get("output");
 
-// btop redraws on an interval and quits on 'q' — without that key the timer
+// btop redraws on an interval and quits on 'q' - without that key the timer
 // would outlive the test and keep the process alive.
 function runAndQuit() {
   runBtop();

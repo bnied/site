@@ -10,10 +10,10 @@ const expKeys = Object.keys(expData);
 test("pdfEscape handles delimiters, WinAnsi specials, and exotic chars", () => {
   assert.equal(pdfEscape("a(b)c\\d"), "a\\(b\\)c\\\\d");
   assert.equal(pdfEscape("•"), "\\225");
-  assert.equal(pdfEscape("—"), "\\227");
+  assert.equal(pdfEscape("\u2014"), "\\227");
   assert.equal(pdfEscape("中"), "-");
   // output is pure ASCII
-  assert.ok([...pdfEscape("héllo — •")].every(c => c.charCodeAt(0) < 128));
+  assert.ok([...pdfEscape("héllo \u2014 •")].every(c => c.charCodeAt(0) < 128));
 });
 
 test("wrapText fits measured widths and loses no words", () => {

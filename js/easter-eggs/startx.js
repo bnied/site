@@ -1,4 +1,4 @@
-// startx easter egg — boots a fake X11 session running twm and hands the
+// startx easter egg - boots a fake X11 session running twm and hands the
 // desktop to four collaborators: x11-wm.js (the window manager), x11-clients.js
 // (xclock, xeyes, xload, xcalc), x11-xterm.js (a shell in a window) and
 // netscape-app.js (a pre-4.0 Navigator browsing a graphical rendition of this
@@ -146,7 +146,7 @@ function launchX() {
 
   // ── f.delete: the twm way to close a window ──
   // "Delete Window" arms the pirate cursor; the next click kills the window
-  // (or icon) under it. Clicking the root desktop — or Esc — disarms it.
+  // (or icon) under it. Clicking the root desktop - or Esc - disarms it.
   let deleteMode = false;
   function setDeleteMode(v) {
     deleteMode = v;
@@ -206,7 +206,7 @@ function launchX() {
   });
 
   function onKey(e) {
-    // the classic X server zap — the only keyboard way out, as is proper
+    // the classic X server zap - the only keyboard way out, as is proper
     if (e.key === "Backspace" && e.ctrlKey && e.altKey) {
       e.preventDefault();
       e.stopPropagation();

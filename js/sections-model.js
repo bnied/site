@@ -1,4 +1,4 @@
-// sections-model.js — shared, pure helpers for consumers of the section
+// sections-model.js - shared, pure helpers for consumers of the section
 // JSON (resumepdf.js, netscape-html.js, textsources.js). The terminal data
 // in data/*.json is the single source of truth; this module is the single
 // implementation of how that data is flattened back into logical entries.
@@ -34,7 +34,7 @@ export function reflow(block) {
     const cls = l.cls || null;
     const text = l.text || "";
     const prev = out[out.length - 1];
-    // A blank line ends a paragraph, so an empty `prev` never takes a merge —
+    // A blank line ends a paragraph, so an empty `prev` never takes a merge  - 
     // otherwise two blank-separated paragraphs would run together.
     const isContinuation =
       prev && text.trim() && prev.text.trim() &&

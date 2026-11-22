@@ -1,4 +1,4 @@
-// cmatrix easter egg — falling green rain on a canvas that fills the
+// cmatrix easter egg - falling green rain on a canvas that fills the
 // terminal area. Press q/Esc/Ctrl+C to exit.
 
 import { output, cmdInput } from "../dom.js";

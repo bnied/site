@@ -1,7 +1,7 @@
-// netscape-app.js — the pre-4.0 Netscape Navigator inside the startx easter
+// netscape-app.js - the pre-4.0 Netscape Navigator inside the startx easter
 // egg: Motif widgets, Helvetica chrome and bitmap page type, browsing the
 // graphical rendition of this site built by js/netscape-html.js. The menu bar
-// is fully wired — real Back/Forward history under Go, Options toggles that
+// is fully wired - real Back/Forward history under Go, Options toggles that
 // hide chrome rows, View > Document Source, Open Location with period-correct
 // DNS errors, Help > About Netscape. Windows come from x11-wm.js.
 

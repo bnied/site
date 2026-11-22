@@ -48,6 +48,6 @@ test("buildBootLines makes every start-here command clickable", () => {
   for (const cmd of START_HERE) {
     assert.ok(hint.text.includes(`data-cmd="${cmd}"`), `${cmd} should be clickable`);
   }
-  // One link per command — no name matched inside another's injected markup.
+  // One link per command - no name matched inside another's injected markup.
   assert.equal(hint.text.match(/cmd-link/g).length, START_HERE.length);
 });

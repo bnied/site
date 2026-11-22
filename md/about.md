@@ -6,4 +6,4 @@ Site Reliability Engineer with nearly two decades of professional experience bui
 
 **Experienced. Independent. Results-oriented.**
 
-**Certified Kubernetes Administrator (CKA), 2020 — lapsed 2023**
+**Certified Kubernetes Administrator (CKA), 2020**
