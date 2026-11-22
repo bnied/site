@@ -280,7 +280,8 @@ html, body {
 #scanlines {
   pointer-events: none;
   position: absolute;
-  inset: 0;
+  /* 4px taller than the screen, so the drift below never shows a gap */
+  inset: -4px 0 0 0;
   z-index: 10;
   background: repeating-linear-gradient(
     to bottom,
@@ -306,9 +307,11 @@ html, body {
   animation: scanBar 6s ease-in-out infinite;
 }
 
+/* transform, not background-position: the compositor can run it without
+   repainting the whole screen every frame */
 @keyframes scanDrift {
-  from { background-position: 0 0; }
-  to   { background-position: 0 4px; }
+  from { transform: translateY(0); }
+  to   { transform: translateY(4px); }
 }
 
 @keyframes scanBar {
