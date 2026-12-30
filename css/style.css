@@ -568,7 +568,7 @@ html, body {
 /* ═══ Input Line ═══════════════════════════════════════════ */
 
 #input-line {
-  display: flex;
+  display: none;
   align-items: center;
   margin-top: 0.4em;
   min-height: 1.65em;
