@@ -101,7 +101,7 @@ Pure logic (figlet, cowsay, the pipe engine) and the render layer have unit test
 node --test
 ```
 
-CI runs the same suite on every push and pull request; see `.forgejo/workflows/test.yml`.
+CI runs the same suite on every push and pull request: `.forgejo/workflows/test.yml` on source.tube, and `.gitlab-ci.yml` on git.spaceduck.org, which also runs `caddy validate` on `deploy/Caddyfile`.
 
 ## Deploying
 

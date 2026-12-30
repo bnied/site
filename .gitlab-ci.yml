@@ -1,0 +1,26 @@
+# CI for the site on git.spaceduck.org: the same checks as .forgejo/workflows/test.yml (source.tube), plus the Caddyfile. Keep the two in step.
+#
+# The suite is node --test over plain ESM with no dependencies, so there is nothing to install or cache. The image matches the Forgejo job: UBI 10, the RHEL 10 userland of the server.
+
+stages: [test]
+
+# Branch pipelines only: a merge request shows its branch's pipeline, so merge request pipelines would only duplicate it.
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: never
+    - when: always
+
+tests:
+  image: registry.access.redhat.com/ubi10/nodejs-22
+  script:
+    # Both generators write committed files. Their --check runs ahead of the suite so a stale file reports the command that fixes it (npm run noscript, npm run llms), not just a failed assertion.
+    - node tools/gen-noscript.mjs --check
+    - node tools/gen-llms.mjs --check
+    - npm test
+
+# The server's deploy timer runs caddy validate on a changed deploy/Caddyfile and refuses to deploy if it fails; this catches that before the merge.
+caddyfile:
+  image: docker.io/library/caddy:latest
+  script:
+    - caddy validate --adapter caddyfile --config deploy/Caddyfile
