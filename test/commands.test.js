@@ -86,6 +86,15 @@ test("a working command is untouched by the wrapper", () => {
   assert.ok(!html.some(h => h.includes("internal error")), "no error line on success");
 });
 
+test("yes renders user arguments as text, not markup", () => {
+  reset();
+  quietly(() => runCommand("yes <img src=x onerror=alert(1)>"));
+
+  const rendered = lines().map(line => line.html);
+  assert.equal(rendered.filter(html => html === "  &lt;img src=x onerror=alert(1)&gt;").length, 15);
+  assert.ok(rendered.every(html => !html.includes("<img")), "raw tags must not reach the DOM");
+});
+
 test("lolcat carries hues as data, not as inline style attributes", () => {
   reset();
   state.sections = {};

@@ -24,6 +24,20 @@ function renderCountup(line, reduceMotion) {
   }, 28);
 }
 
+export async function startAfterData(loadData) {
+  try {
+    await loadData();
+  } catch (error) {
+    console.error("Site startup failed to load data", error);
+    const inputLine = document.getElementById("input-line");
+    if (inputLine) inputLine.style.display = "none";
+    addLine("  Site data failed to load. Please reload to try again.", "line-error", false);
+    scrollToBottom();
+    return;
+  }
+  boot();
+}
+
 export function boot() {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const POST_DELAY = reduceMotion ? 0 : 1600; // wait for CRT power-on (skip under reduced motion)

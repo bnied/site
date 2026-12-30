@@ -68,7 +68,7 @@ function renderPipelineResult(result) {
 // Render plain-text command output (2-space indent, default color), matching
 // the legacy inline system-command branches.
 function renderPlain(lines) {
-  lines.forEach(l => addLine("  " + l, null, true));
+  lines.forEach(l => addLine("  " + escapeHTML(l), null, true));
   addLine("", null, false);
 }
 
