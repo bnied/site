@@ -25,12 +25,13 @@ function renderCountup(line, reduceMotion) {
 }
 
 export async function startAfterData(loadData) {
+  const inputLine = document.getElementById("input-line");
+  if (inputLine) inputLine.style.display = "none";
+
   try {
     await loadData();
   } catch (error) {
     console.error("Site startup failed to load data", error);
-    const inputLine = document.getElementById("input-line");
-    if (inputLine) inputLine.style.display = "none";
     addLine("  Site data failed to load. Please reload to try again.", "line-error", false);
     scrollToBottom();
     return;
