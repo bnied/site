@@ -13,15 +13,23 @@ export function resolveSEP(lines) {
   }));
 }
 
+async function fetchJSON(path) {
+  const response = await fetch(path);
+  if (!response.ok) {
+    throw new Error(`Failed to load ${path}: HTTP ${response.status}`);
+  }
+  return response.json();
+}
+
 export async function loadData() {
   const [sectionsData, expData, helpData, fortunesData, asciiData, eggsData, figletFont] = await Promise.all([
-    fetch("data/sections.json").then(r => r.json()),
-    fetch("data/experience.json").then(r => r.json()),
-    fetch("data/help.json").then(r => r.json()),
-    fetch("data/fortunes.json").then(r => r.json()),
-    fetch("data/ascii.json").then(r => r.json()),
-    fetch("data/easter-eggs.json").then(r => r.json()),
-    fetch("data/figlet-font.json").then(r => r.json()),
+    fetchJSON("data/sections.json"),
+    fetchJSON("data/experience.json"),
+    fetchJSON("data/help.json"),
+    fetchJSON("data/fortunes.json"),
+    fetchJSON("data/ascii.json"),
+    fetchJSON("data/easter-eggs.json"),
+    fetchJSON("data/figlet-font.json"),
   ]);
 
   state.sections = {};
